@@ -1,9 +1,11 @@
+# msevol: Multi‐Scale EVOLution of antibiotic resistance
+
 The project implements a stochastic, multi-scale ecosystem modelling framework based on a minimal directed acyclic graph (MDAG) representation of the nested architecture of biological systems. The primary motivation is  the simulation of large bacterial populations in the context of antimicrobial resistance epidemics. 
 
 *msevol was developed at the [Centre International de Recherche en Infectiologie](https://ciri.ens-lyon.fr/)(CIRI), University of Lyon, Hospices Civils de Lyon, based on concepts and original implementation (2017-2024) by Jean-Philippe Rasigade (jean-philippe.rasigade@chu-lyon.fr). It was supported  by the French National Research Agency (ANR) as part of the [ResisTrack project](https://anr.fr/en/funded-projects-and-impact/funded-projects/project/funded/project/b2d9d3668f92a3b9fbbf7866072501ef-44177f4d60/) (ANR-20-CE35-0012), the [LABEX ECOFECT](https://anr.fr/ProjetIA-11-LABX-0048) (ANR-11-LABX-0048) of Université de Lyon, within the program "Investissements d'Avenir" (ANR-11-IDEX-0007) operated by the ANR, and by the RESPOND program of the Université de Lyon (UDL).*
 
 
-# Rationale for the use of MDAG
+## Rationale for the use of MDAG
 
 Antimicrobial resistance is characterized by 1) a nested organization of different evolutive units (e.g. resistance genes carried by chromosomes or 
 mobile genetic elements, which are in turn are carried by bacteria organized in populations competing for resources in some patient populations 
@@ -14,11 +16,11 @@ Such nested systems are conveniently represented by inclusion trees. This is not
 By using MDAG, msevol seeks to balance between computational efficiency offered by population approaches and flexibility offered by Agent-based simulations. Large populations of similar elements are handled as a single element, both in memory and in computation. All stochastic events affecting this elements can be computed once at the population level, provided that there is an effective distribution of these changes to higher levels. Consequently, computational complexity is expected to increase only with the size of the MDAG, hence with the number of unique entities (MDAG nodes) and their connectivity (MDAG edges), rather than with the size of the population.
 
 
-# Project overview
+## Project overview
 
 
 
-# References
+## References
 
 <a name="Andersson2017"></a>[1] Andersson DI. and Hughes D., *Selection and Transmission of Antibiotic-Resistant Bacteria.* Microbiol Spectr 5:10 (2017) doi: [10.1128/microbiolspec.mtbp-0013-2016](https://doi.org/10.1128/microbiolspec.mtbp-0013-2016)
 

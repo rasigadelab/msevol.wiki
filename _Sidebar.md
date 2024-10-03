@@ -1,5 +1,5 @@
 # [Home](Home) 
 
-* [Download and Setup](https://github.com/msevol/msevol/wiki/Download and Setup)
+* [Download and Setup](https://github.com/msevol/msevol/wiki/Download-and-Setup)
 * Getting Started
 * Examples

@@ -1,0 +1,33 @@
+# Agents, Properties and Admissible Schema Graph
+
+# Biological Events
+
+## Bacterial dynamics (i.e. growth and death)
+
+### Event 1 - Cell birth
+
+A within-patch birth event (i.e. cell division) of a cell $j$ in a patch $k$ occurs with probability $P^{(birth)}_{j,k} = β_j^{eff} (1-N_k/K_k)$, where: 
+* $β_j^{eff}$ is the effective birth probability of the cell $j$, 
+* $K_k$ is the carrying capacity of the patch $k$, and 
+* $N_k$ is the total number of cells in this patch (= occupancy). 
+
+This mimics a logistic growth, where cells compete for the niche resources. The effective birth probability $β_j^{eff}$  depends on their chromosomal nominal birth probability $β^0_j$, weighted by the relative fitness $c_i$ of all the ARGs and plasmids contained by the cell.
+
+The "Birth" event is applied once per multiplicity edge connecting patches and cells (noted $E<Cell_j, Patch_k, m_{j,k} >$) and consists only in a change of the multiplicity following a binomial draw : $m_{(j,k)}  \leftarrow  m_{(j,k)}+ \mathcal{B} \left( m_{(j,k)}, P^{(birth)}_{j,k} \right)$.
+
+
+### Event 2 - Cell death
+
+A within-patch death event of a cell $j$ in a patch $k$ occurs with probability 
+$P^{(death)}_{j,k} = 1- (1-\delta_k)\prod_{i=1}^{l}{(1-s_{i,k} a_{i,k})}$ , where:
+
+* $\delta_k$ is the cell’s nominal death probability, 
+* $a_{i,k} ∈ [0,1]$ is the selective pressure imposed by the  i<sup>th</sup> antibiotic in patch $k$, and 
+* $s_{i,k}$ is the j<sup>th</sup> cell’s susceptibility level to this antibiotic. 
+
+Stresses $a_{i,k}$ depend on the niche in which the competition takes place. The cell’s susceptibility to the i<sup>th</sup> antibiotic depends on the set of ARGs held by the cell.  It is obtained as the product of $s_{l,k}= \prod_{q}s_{l, q}^{m_{q,j}}$ where $m_{q,j}$ represents the number of occurrence of the q<sup>th</sup> unique ARG in the cell $j$.  This formulation allows to represent ARGs providing no resistance ($s = 1$) or partial resistance ($0 < s <1$) whose accumulation can increase resistance. Although taking $s$ strictly equal to 0 is not permitted due to calculation constraints, (quasi-)complete resistance can be obtained by taking $s$ as small as computationally possible, so that additional ARGs against the same antibiotic provide no added benefit to the cell. 
+
+Just like the birth event, the death event is applied once per multiplicity edge connecting patches and cells and consists only in an update of its multiplicity following a binomial draw with probability $P^{(death)}_{j,k}$ : $m_{(j,k)}  \leftarrow  m_{(j,k)}- \mathcal{B} \left( m_{(j,k)}, P^{(death)}_{j,k} \right)$. 
+
+
+

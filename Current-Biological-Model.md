@@ -13,9 +13,12 @@ Consequently, the nesting of model objects can be represented by the graph inclu
 > (ARG) $`\rightarrow `$ (ARG’s archetype)
 
 
+<br>
+<br>
 
 The properties of archetypes, fixed by the user at the beginning of a simulation,  are summarized below. 
 <br>
+
 
 * **Attributes of gene's archetype**
 
@@ -48,11 +51,17 @@ The properties of archetypes, fixed by the user at the beginning of a simulation
 <br>
 
 
- * **Attributes of patches's archetype**
+ * **Attributes of patch's archetype**
 
+| Attribute      | Definition     | Notation in Events' definitions  |
+|----------------|----------------|----------------------------------|
+| Carrying capacity       | Maximum bacterial population consuming resources in the patch  | $K_k$ in the "cell birth rule" & in the "plasmid conjugation rule" |
+| Pressure | Selective, antibiotic pressures, viewed as an additional probability for a sensitivity cell to die. To date, *Pressure* is a vector of size 2 (i.e. same size as the ARG's susceptibility) | $a_{i, k}$ in the "cell death rule"|
 
+<br>
+<br>
 
-> Note (1) that a bacterial cell’s archetype does not have any attributes, meaning that a cell is a membrane whose behavior is entirely determined by its contents; and (2) the identical name of properties which will be combined together to form the current properties of the actual agents.
+> Note in above tables : (1) that a bacterial cell’s archetype does not have any attributes, meaning that a cell is a membrane whose behavior is entirely determined by its contents; and (2) the identical name of properties which will be combined together to form the current properties of the actual agents.
 
 
 

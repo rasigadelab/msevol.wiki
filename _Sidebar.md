@@ -6,4 +6,6 @@
 # Usage
 * Download and Setup
 * Getting Started
-* Examples
+
+# Examples
+* Basics

@@ -5,8 +5,7 @@ This section describes the biological model implemented in the pilot version of 
 <br> 
 <u> Figure : Nested view of the biological model implemented in *msevol* </u> 
 
-![msevol_biological_model](https://github.com/user-attachments/assets/479da963-6b10-4735-9e1e-69c47f56de6a)
-
+![msevol_biological_model](https://github.com/user-attachments/assets/63a2ced6-d759-4f54-a11e-e274f03a337f)
 
 
 # Agents, Properties and Admissible Schema Graph

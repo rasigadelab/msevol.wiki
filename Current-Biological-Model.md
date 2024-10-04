@@ -2,6 +2,17 @@
 
 # Biological Events
 
+A set of five events has been implemented and is applied sequentially to evolve the model graph at each time step of the simulation: 
+1. [Bacterial logistic growth](#Event-1---Cell-birth)
+2. [Natural and antibiotic-induced bacterial death](#-Event-2---Cell-death)
+3. [Within-patch plasmid conjugation](#Event-3---Plasmid-conjugation)
+4. [Plasmid segregation](#Event-4---Plasmid-loss)
+5. [Patch-to-patch bacterial migration](#Event-5---Bacterial-migration)
+
+This limited number of carefully selected events and parameters are sufficient to capture a wide array of relevant ecological phenomena, including competition between cells in a patch or between plasmids or ARGs in a bacterial cell; selection by antibiotics in response to treatment habits; and bacterial transmission between patients, influenced by contact precaution measures.  
+
+
+
 ## Bacterial dynamics (i.e. growth and death)
 
 ### Event 1 - Cell birth

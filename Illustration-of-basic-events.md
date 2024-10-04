@@ -1,17 +1,31 @@
-The script [msevol_basics.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_basics.R)  provided with the source codes of the simulator contains 11 basic models illustrating the behavior of each individual, independent events. Users seeking to familiarize themselves with simple model configurations can refer to this script.
+The script [msevol_basics.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_basics.R)  provided with the source codes of the simulator contains 11 basic models illustrating the behavior of each individual, independent events. Users seeking to familiarize themselves with simple model configurations can refer to this script: 
 
-|Model	         |  Scenario                                 | Link   |
-|----------------|-------------------------------------------|--------|
-|**1. Basic birth**	   | Logistic growth of 1 isogenic cell line (no natural death) in a single abiotic patch| Link |
-|**2. Natural cell death** | Dynamics of 1 isogenic, non-growing cell line in a single abiotic patch  | Link|
-|**3. Antibiotic-killing** | Dynamics of 1 isogenic, non-growing, sensitive cell line in a single patch under one selective pressure  | Link |
-|**4. Cell resistance to antibiotics** |	Dynamics of 2 non-growing cell lines (sensitive or resistant) in a single patch under selective pressure. Both cell lines share the same chromosome, except an additional resistance gene carried by the resistant line only | Link|
-|**5. Random plasmid loss** |	Dynamics of a non-growing cell line initially carrying 5 copies of the same plasmid. his scenario illustrates the gradual loss of plasmids (with a maximum of one plasmid lost per cell per step) and the resulting cellular diversification (Single, abiotic patch) | Link|
-|**6. Plasmid transfer** |	Dynamics of two non-growing cell lines sharing the same chromosome, with one carrying a conjugative plasmid that can be transmitted to all bacteria with the same chromosome (single, abiotic patch)  | Link|
-|**7. Within-patch plasmid transfer** |	Same scenario as model 6, with an additional abiotic patch containing only the plasmid-free cell line, illustrating that plasmid transfer requires cell-to-cell contact within the same patch | Link|
-|**8. Plasmid range** |	Same scenario as model 6, with two additional cell lines from different species (i.e. carrying different chromosomes). One of this new strain can accept the plasmid, whereas the other cannot. | Link|
-|**9. Plasmid limitation**	| Dynamics of four non-growing cells lines from the same species (i.e. same chromosome), each carrying a different plasmid. The plasmids are divided into two groups (i.e. backbones), with one representative from each group carrying a resistance gene. This scenario illustrate how plasmids can co-exist depending on their backbone and the 'max_count' parameter.| Link|
-|**10. Patch-to-patch bacterial transmission**|	Symmetric diffusion of a non-growing cell between two connected, abiotic patches| Link| 
-|**11. Fitness costs induced by resistance gene and plasmids** |	The growth dynamics involve four cell lines: one carrying a wild-type (WT) chromosome with no plasmid, one with a WT chromosome and a gene-free plasmid, one with a WT chromosome and a resistant plasmid, and one with a resistant chromosome. The cell lines evolve in their own abiotic patches and share resources in an additional shared patch. This scenario illustrates the transitive modulation of growth induced by gene and/or plasmid costs| Link|
+1. **Basic birth** ([here](#1-Basic-birth)): Logistic growth of 1 isogenic cell line (no natural death) in a single abiotic patch.
+2. **Natural cell death** ([here](#2-Natural-cell-death): Dynamics of 1 isogenic, non-growing cell line in a single abiotic patch.
+3. **Antibiotic-killing** ([here](#3-Antibiotic-killing)): Dynamics of 1 isogenic, non-growing, sensitive cell line in a single patch under one selective pressure 
+4. **Cell resistance to antibiotics** ([here](#4-Cell-resistance-to-antibiotics)): Dynamics of 2 non-growing cell lines (sensitive or resistant) in a single patch under selective pressure. Both cell lines share the same chromosome, except an additional resistance gene carried by the resistant line only
+5. **Random plasmid loss** ([here](#5-Random-plasmid-loss)): Dynamics of a non-growing cell line initially carrying 5 copies of the same plasmid. This scenario illustrates the gradual loss of plasmids (with a maximum of one plasmid lost per cell per step) and the resulting cellular diversification, in a single, abiotic patch.
+6. **Plasmid transfer** ([here](#6-Plasmid-transfer)): Dynamics of two non-growing cell lines sharing the same chromosome, with one carrying a conjugative plasmid that can be transmitted to all bacteria with the same chromosome (single, abiotic patch)   
+7. **Within-patch plasmid transfer** ([here](#7-Within-patch-plasmid-transfer)): Same scenario as model 6, with an additional abiotic patch containing only the plasmid-free cell line, illustrating that plasmid transfer requires cell-to-cell contact within the same patch
+8. **Plasmid range** ([here](#8-Plasmid-range)): Same scenario as model 6, with two additional cell lines from different species (i.e. carrying different chromosomes). One of this new strain can accept the plasmid, whereas the other cannot. 
+9. **Plasmid limitation** ([here](#9-Plasmid-limitation)): Dynamics of four non-growing cells lines from the same species (i.e. same chromosome), each carrying a different plasmid. The plasmids are divided into two groups (i.e. backbones), with one representative from each group carrying a resistance gene. This scenario illustrate how plasmids can co-exist depending on their backbone and the 'max_count' parameter.
+10. **Patch-to-patch bacterial transmission** ([here](#10-Patch-to-patch-bacterial-transmission)):Symmetric diffusion of a non-growing cell between two connected, abiotic patches
+11. **Fitness costs induced by resistance gene and plasmids** ([here](#11-Fitness-costs-induced-by-resistance-gene-and-plasmids)): The growth dynamics involve four cell lines: one carrying a wild-type (WT) chromosome with no plasmid, one with a WT chromosome and a gene-free plasmid, one with a WT chromosome and a resistant plasmid, and one with a resistant chromosome. The cell lines evolve in their own abiotic patches and share resources in an additional shared patch. This scenario illustrates the transitive modulation of growth induced by gene and/or plasmid costs
 
 
+# 1. Basic birth
+
+
+
+
+
+# 2. Natural cell death
+# 3. Antibiotic-killing
+# 4. Cell resistance to antibiotics
+# 5. Random plasmid loss
+# 6. Plasmid transfer
+# 7. Within-patch plasmid transfer
+# 8. Plasmid range
+# 9. Plasmid limitation
+# 10. Patch-to-patch bacterial transmission
+# 11. Fitness costs induced by resistance gene and plasmids

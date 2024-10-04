@@ -18,8 +18,7 @@ The "Birth" event is applied once per multiplicity edge connecting patches and c
 
 ### Event 2 - Cell death
 
-A within-patch death event of a cell $j$ in a patch $k$ occurs with probability 
-$P^{(death)}_{j,k} = 1- (1-\delta_k)\prod_{i=1}^{l}{(1-s_{i,k} a_{i,k})}$ , where:
+A within-patch death event of a cell $j$ in a patch $k$ occurs with probability $`P^{(death)}_{j,k} = 1-\left( 1-\delta_k \right) \prod_{i=1}^{l} { (1-s_{i,k}a_{i,k}) }`$, where : 
 
 * $\delta_k$ is the cell’s nominal death probability, 
 * $a_{i,k} ∈ [0,1]$ is the selective pressure imposed by the  i<sup>th</sup> antibiotic in patch $k$, and 
@@ -27,7 +26,8 @@ $P^{(death)}_{j,k} = 1- (1-\delta_k)\prod_{i=1}^{l}{(1-s_{i,k} a_{i,k})}$ , wher
 
 Stresses $a_{i,k}$ depend on the niche in which the competition takes place. The cell’s susceptibility to the i<sup>th</sup> antibiotic depends on the set of ARGs held by the cell.  It is obtained as the product of $s_{l,k}= \prod_{q}s_{l, q}^{m_{q,j}}$ where $m_{q,j}$ represents the number of occurrence of the q<sup>th</sup> unique ARG in the cell $j$.  This formulation allows to represent ARGs providing no resistance ($s = 1$) or partial resistance ($0 < s <1$) whose accumulation can increase resistance. Although taking $s$ strictly equal to 0 is not permitted due to calculation constraints, (quasi-)complete resistance can be obtained by taking $s$ as small as computationally possible, so that additional ARGs against the same antibiotic provide no added benefit to the cell. 
 
-Just like the birth event, the death event is applied once per multiplicity edge connecting patches and cells and consists only in an update of its multiplicity following a binomial draw with probability $P^{(death)}_{j,k}$ : $m_{(j,k)}  \leftarrow  m_{(j,k)}- \mathcal{B} \left( m_{(j,k)}, P^{(death)}_{j,k} \right)$. 
+Just like the birth event, the death event is applied once per multiplicity edge connecting patches and cells and consists only in an update of its multiplicity following a binomial draw with probability $`P^{(death)}_{j,k}`$ : $`m_{(j,k)}  \leftarrow  m_{(j,k)}- \mathcal{B} \left( m_{(j,k)}, P^{(death)}_{j,k} \right)`$. 
+
 
 
 

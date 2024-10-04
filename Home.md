@@ -1,4 +1,4 @@
-# msevol: Multi‐Scale EVOLution of antibiotic resistance
+# msevol: Multi‐Scale EVOLution of Antibiotic Resistance
 
 The project implements a stochastic, multi-scale ecosystem modelling framework based on a minimal directed acyclic graph (MDAG) representation of the nested architecture of biological systems. The primary motivation is  the simulation of large bacterial populations in the context of antimicrobial resistance epidemics. 
 

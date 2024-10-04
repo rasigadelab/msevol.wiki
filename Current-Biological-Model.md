@@ -66,7 +66,7 @@ The properties of archetypes, summarized in tables below, are fixed by the user 
 
 <a name="properties_propagation_figure"></a>
 <u> Figure : Properties of agents and their associated propagation rules along the inclusion edges </u> 
-<br>
+
 ![msevol_properties_propagation_rules](https://github.com/user-attachments/assets/4040f962-5e7b-4a66-a469-31e5c5834894)
 
 <br>

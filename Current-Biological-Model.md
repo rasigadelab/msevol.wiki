@@ -52,6 +52,11 @@ The transfer event is applied once per putative recipient cell $j$ located in pa
 
 ### Event 4 - Plasmid loss
 
+A within-cell plasmid loss event (= plasmid random segregation) occurs with the probability $`P^{loss}_p`$, which is assumed to depend solely on the plasmid $p$.  To date, a cell can lose at most one plasmid per event, and the loss event is applied once per plasmid $p$ per unique cell $j$ containing 
+the plasmid $p$, and per patch $k$ containing the cell $j$. It consists in : 
+1. a binomial draw of the number cell actually loosing the plasmid $`n_j ~ \mathcal{B} \left(m_{(j,k)}, P^{loss}_{p} \right)`$; 
+2. if it does not exist yet, the creation of the variant cell $j’$ having the same content of the cell $j$ less one plasmid $p$ and located in patch $k$ with multiplicity $m_{(j’,k)} = 0$; and 
+3. an update of multiplicities $`m_{(j,k)}  \leftarrow   m_{(j,k)}-n_j `$ and $`m_{(j',k)}   \leftarrow   m_{(j',k)}+ n_j`$.
 
 
 

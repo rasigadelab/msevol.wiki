@@ -16,7 +16,7 @@ Consequently, the nesting of model objects can be represented by the graph inclu
 <br>
 <br>
 
-The properties of archetypes, fixed by the user at the beginning of a simulation,  are summarized below. 
+The properties of archetypes, summarized in tables below, are fixed by the user at the beginning of a simulation. The properties of actual agents are automatically computed by the simulator based on the agent's contents, including archetypes, following a set of predefined propagation rules. The properties and propagation rules are summarized in the [figure](#properties_propagation_figure) below.
 <br>
 
 
@@ -59,11 +59,19 @@ The properties of archetypes, fixed by the user at the beginning of a simulation
 | Pressure | Selective, antibiotic pressures, viewed as an additional probability for a sensitivity cell to die. To date, *Pressure* is a vector of size 2 (i.e. same size as the ARG's susceptibility) | $a_{i, k}$ in the "cell death rule"|
 
 <br>
-<br>
 
 > Note in above tables : (1) that a bacterial cell’s archetype does not have any attributes, meaning that a cell is a membrane whose behavior is entirely determined by its contents; and (2) the identical name of properties which will be combined together to form the current properties of the actual agents.
 
+<br>
 
+<a name="properties_propagation_figure"></a>
+<u> Figure : Properties of agents and their associated propagation rules along the inclusion edges </u> 
+<br>
+![msevol_properties_propagation_rules](https://github.com/user-attachments/assets/4040f962-5e7b-4a66-a469-31e5c5834894)
+
+<br>
+<br>
+<br>
 
 # Biological Events
 

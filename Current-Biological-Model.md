@@ -5,16 +5,16 @@ We consider five types of agents in the current model.  **Patches** are a set of
 Each unique agent has attributes, also called properties, whose values determine it dynamics (i.e. specifically influence the probability of events affecting the agent). These attributes may depend on both the intrinsic properties of the agent and the agent’s content. For instance, the intrinsic growth rate of a bacterial cell is modulated by the metabolic burden imposed by the ARGs and/or mobile genetic elements it carries. The intrinsic properties are defined by a set of 5 additional agents, called **archetypes**, that can only be contained by actual agents from the same types. 
 Consequently, the nesting of model objects can be represented by the graph inclusion pattern (where the symbole $`\rightarrow `$ means "can contain"):  
 
-> (patch) $`\rightarrow `$ (bacterial cell) $`\rightarrow `$ (chromosome|plasmid) $`\rightarrow `$ (ARG) +   
-> (patch) $`\rightarrow `$ (patch’s archetype) +  
-> (bacterial cell) $`\rightarrow `$ (bacterial cell’s archetype) +  
+> (patch) $`\rightarrow `$ (bacterial cell) $`\rightarrow `$ (chromosome|plasmid) $`\rightarrow `$ (ARG)   
+> (patch) $`\rightarrow `$ (patch’s archetype) + 
+> (bacterial cell) $`\rightarrow `$ (bacterial cell’s archetype) + 
 > (plasmid) $`\rightarrow `$ (plasmid’s archetype) +  
 > (chromosome) $`\rightarrow `$ (chromosome’s archetype) +  
-> (ARG) $`\rightarrow `$ (ARG’s archetype)   
+> (ARG) $`\rightarrow `$ (ARG’s archetype)
 
 
-The properties of archetypes, fixed by the user at the beginning of a simulation,  are summarized below. Note that bacterial cell’s archetype does not have any attributes, meaning that a cell is a membrane whose behavior is entirely determined by its contents. The resulting properties of agents, automatically computed by the simulator by propagating the properties of the containees (including archetypes) to their containers, are summarized in Figure x.
 
+The properties of archetypes, fixed by the user at the beginning of a simulation,  are summarized below. 
 <br>
 
 * **Attributes of gene's archetype**
@@ -24,17 +24,35 @@ The properties of archetypes, fixed by the user at the beginning of a simulation
 | Fitness        | Metabolic burden imposed by the resistance, viewed as a growth rate reduction. This cost is expressed as a relative fitness (i.e. 1-cost) for easier propagation.    | $1-c_i$ in the "cell birth rule"  |
 | Susceptibility | Resistance to antimicrobial pressure provided by the ARG carriage, viewed as a reduction of the antibiotic-induced death rate. The resistance is expressed in term of sensitivity (i.e. S  = 1-R). <br> To date, *Susceptibility* is a vector of size 2. | $s_{l, q}$ in the "cell death rule"|
 
-  
+<br>
+
 
  * **Attributes of plasmid's archetype**
 
 | Attribute      | Definition     | Notation in Events' definitions  |
 |----------------|----------------|----------------------------------|
 | Fitness        | Metabolic burden imposed by the plasmid backbone, viewed as a growth rate reduction. This cost is expressed as a relative fitness (i.e. 1-cost) for easier propagation.    | $1-c_i$ in the "cell birth rule"  |
+| Loss           | Random segregation loss probability | $P^{(loss)}_p$ in the "plasmid loss rule" |
+| Transfer       | Probability that a contact between a donor and a recipient cell actually results in conjugation | $ρ_p$ in the "plasmid conjugation rule" | 
+| Max_count      | Maximum number of plasmids from this archetype that a cell can accept | $maxcount$ in the "plasmid conjugation rule"|
+
+<br>
+
+ * **Attributes of chromosome's archetype**
+
+| Attribute      | Definition     | Notation in Events' definitions  |
+|----------------|----------------|----------------------------------|
+| Fitness        | Basal growth probability of a cell carrying a chromosome of this archetype. It corresponds to the maximum birth probability without fitness cost nor competition    | $β^0_j$ in the "cell birth rule"  |
+| Survival       | Basal survival probability of a cell without antibiotic stress. It corresponds to 1 minus the natural death probability. |$\left( 1-\delta_k \right)$ in the "cell death rule" |
+
+<br>
+
+
+ * **Attributes of patches's archetype**
 
 
 
-
+> Note (1) that a bacterial cell’s archetype does not have any attributes, meaning that a cell is a membrane whose behavior is entirely determined by its contents; and (2) the identical name of properties which will be combined together to form the current properties of the actual agents.
 
 
 
@@ -91,7 +109,7 @@ $`P^{transfer}_{p,k} = \frac{n_{d,k}}{K_k} \left( 1- (1 - ρ_p) \right) ^{n_p}`$
 * $K_k$ is the niche’s carrying capacity (treated as a volume), and 
 * $n_p$ is the average plasmid copy number among donors. 
 
-**Plasmid host ranges** are modeled using a restrictive range of recipient cells, materialized by a “Plasmid range edge” between a plasmid type and a chromosome: for a given plasmid, a recipient cell is a cell which carries one compatible chromosome, and which does not carry more than $max_count$ plasmids of the same archetype. 
+**Plasmid host ranges** are modeled using a restrictive range of recipient cells, materialized by a “Plasmid range edge” between a plasmid type and a chromosome: for a given plasmid, a recipient cell is a cell which carries one compatible chromosome, and which does not carry more than $maxcount$ plasmids of the same archetype. 
   
 The transfer event is applied once per putative recipient cell $j$ located in patch $k$ inwhich the plasmid was circulating. It consists in : 
 1. a binomial draw of cells actually receiving the plasmid $n_j ~ \mathcal{B} \left( m_{(j,k)}, P^{transfer}_{p,k} \right)$;

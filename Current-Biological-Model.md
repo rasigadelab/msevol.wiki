@@ -1,3 +1,14 @@
+This section describes the biological model implemented in the pilot version of the *msevol* simulator. As explained in (Link to Formalism), this model includes:
+* a set of [admissible agents, their associated properties, and the admissible schema graph](#Agents-Properties-and-Admissible-Schema-Graph)
+* a set of [stochastic events](#Biological-Events) controlling the dynamics of these agents.
+
+<br> 
+<u> Figure : Nested view of the biological model implemented in *msevol* </u> 
+
+![msevol_biological_model](https://github.com/user-attachments/assets/479da963-6b10-4735-9e1e-69c47f56de6a)
+
+
+
 # Agents, Properties and Admissible Schema Graph
 
 We consider five types of agents in the current model.  **Patches** are a set of inter-connected bacterial metapopulations, in which bacterial cells competed for shared resources and are subjected to a same antimicrobial selective pressure. **Bacterial cells** contain in such patches carry some replicons, being either **chromosomes** or  **plasmids**. Replicons contain **antibiotic resistant genes** (ARGs) which reduce the sensitivity of their bacterial host to bactericidal antimicrobials. 

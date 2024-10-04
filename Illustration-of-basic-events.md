@@ -1,4 +1,4 @@
-The script [msevol_basics.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_basics.R)  provided with the source codes of the simulator contains 11 basic models illustrating the behavior of each individual, independent events. Users seeking to familiarize themselves with simple model configurations can refer to this script: 
+The script [msevol_basics.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_basics.R)  provided with the source codes of the simulator contains 11 basic models illustrating the behavior of each individual, independent events. Users seeking to familiarize themselves with simple model configurations can refer to the following models included the R script: 
 
 1. **Basic birth** ([here](#1-Basic-birth)): Logistic growth of 1 isogenic cell line (no natural death) in a single abiotic patch.
 2. **Natural cell death** ([here](#2-Natural-cell-death): Dynamics of 1 isogenic, non-growing cell line in a single abiotic patch.
@@ -15,6 +15,23 @@ The script [msevol_basics.R](https://github.com/rasigadelab/msevol/blob/master/e
 
 # 1. Basic birth
 
+The first model simply simulates the logistic growth of one bacterial strain in a single ecological patch without selective pressure.
+
+```
+## Logistic cell growth : model configuration
+
+prm <- emptymodel() %>%
+  chromosomeArchetype(0, fitness = 0.05, survival = 1.0) %>%
+  chromosome(0, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>%
+  patchArchetype(0, capacity = 1E9, pressure = c(0.0, 0.0)) %>% patch(0, 0) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Cell", 0, "Patch", 0,  10) 
+
+```
+
+
+
 
 
 
@@ -28,4 +45,19 @@ The script [msevol_basics.R](https://github.com/rasigadelab/msevol/blob/master/e
 # 8. Plasmid range
 # 9. Plasmid limitation
 # 10. Patch-to-patch bacterial transmission
+
+
 # 11. Fitness costs induced by resistance gene and plasmids
+
+This scenario simulates the competitive growth of four cells with the same basal growth probability (i.e. encoded by the same chromosomal archetype, with a basal growth probability of 0.1) but differing in ARG and plasmid contents : 
+* the first cell (represented in green, solid line in the figure below) is free of plasmids and ARGs (i.e. no growth penalization); 
+* the second cell (brown, dashed line) contains a chromosomal ARG (i.e. growth penalization of 0.8); 
+* the third cell (blue, dotted line) carries one copy of an ARG-free plasmid (i.e. growth penalization of 0.95, corresponding to the fitness of the plasmid backbone); 
+* the fourth cell (pink, dot-dashed line) contains  one copy of an ARG-bearing plasmid (i.e. combined growth penalization for both ARG and plasmid, 0.8 × 0.95). All other parameters (e.g. survival, pressure, plasmid loss, or transfer) were set to neutral values to isolate the effects of growth. 
+
+The following code describes how to configure the model : 
+
+```
+
+```
+

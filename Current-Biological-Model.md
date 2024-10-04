@@ -1,5 +1,43 @@
 # Agents, Properties and Admissible Schema Graph
 
+We consider five types of agents in the current model.  **Patches** are a set of inter-connected bacterial metapopulations, in which bacterial cells competed for shared resources and are subjected to a same antimicrobial selective pressure. **Bacterial cells** contain in such patches carry some replicons, being either **chromosomes** or  **plasmids**. Replicons contain **antibiotic resistant genes** (ARGs) which reduce the sensitivity of their bacterial host to bactericidal antimicrobials. 
+
+Each unique agent has attributes, also called properties, whose values determine it dynamics (i.e. specifically influence the probability of events affecting the agent). These attributes may depend on both the intrinsic properties of the agent and the agent’s content. For instance, the intrinsic growth rate of a bacterial cell is modulated by the metabolic burden imposed by the ARGs and/or mobile genetic elements it carries. The intrinsic properties are defined by a set of 5 additional agents, called **archetypes**, that can only be contained by actual agents from the same types. 
+Consequently, the nesting of model objects can be represented by the graph inclusion pattern (where the symbole $`\rightarrow `$ means "can contain"):  
+
+> (patch) $`\rightarrow `$ (bacterial cell) $`\rightarrow `$ (chromosome|plasmid) $`\rightarrow `$ (ARG) +   
+> (patch) $`\rightarrow `$ (patch’s archetype) +  
+> (bacterial cell) $`\rightarrow `$ (bacterial cell’s archetype) +  
+> (plasmid) $`\rightarrow `$ (plasmid’s archetype) +  
+> (chromosome) $`\rightarrow `$ (chromosome’s archetype) +  
+> (ARG) $`\rightarrow `$ (ARG’s archetype)   
+
+
+The properties of archetypes, fixed by the user at the beginning of a simulation,  are summarized below. Note that bacterial cell’s archetype does not have any attributes, meaning that a cell is a membrane whose behavior is entirely determined by its contents. The resulting properties of agents, automatically computed by the simulator by propagating the properties of the containees (including archetypes) to their containers, are summarized in Figure x.
+
+<br>
+
+* **Attributes of gene's archetype**
+
+| Attribute      | Definition     | Notation in Events' definitions  |
+|----------------|----------------|----------------------------------|
+| Fitness        | Metabolic burden imposed by the resistance, viewed as a growth rate reduction. This cost is expressed as a relative fitness (i.e. 1-cost) for easier propagation.    | $1-c_i$ in the "cell birth rule"  |
+| Susceptibility | Resistance to antimicrobial pressure provided by the ARG carriage, viewed as a reduction of the antibiotic-induced death rate. The resistance is expressed in term of sensitivity (i.e. S  = 1-R). <br> To date, *Susceptibility* is a vector of size 2. | $s_{l, q}$ in the "cell death rule"|
+
+  
+
+ * **Attributes of plasmid's archetype**
+
+| Attribute      | Definition     | Notation in Events' definitions  |
+|----------------|----------------|----------------------------------|
+| Fitness        | Metabolic burden imposed by the plasmid backbone, viewed as a growth rate reduction. This cost is expressed as a relative fitness (i.e. 1-cost) for easier propagation.    | $1-c_i$ in the "cell birth rule"  |
+
+
+
+
+
+
+
 # Biological Events
 
 A set of five events has been implemented and is applied sequentially to evolve the model graph at each time step of the simulation: 

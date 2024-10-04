@@ -13,7 +13,7 @@ A within-patch birth event (i.e. cell division) of a cell $j$ in a patch $k$ occ
 
 This mimics a logistic growth, where cells compete for the niche resources. The effective birth probability $β_j^{eff}$  depends on their chromosomal nominal birth probability $β^0_j$, weighted by the relative fitness $c_i$ of all the ARGs and plasmids contained by the cell.
 
-The "Birth" event is applied once per multiplicity edge connecting patches and cells (noted $E<Cell_j, Patch_k, m_{j,k} >$) and consists only in a change of the multiplicity following a binomial draw : $m_{(j,k)}  \leftarrow  m_{(j,k)}+ \mathcal{B} \left( m_{(j,k)}, P^{(birth)}_{j,k} \right)$.
+The "Birth" event is applied once per multiplicity edge connecting patches and cells (noted $E<Cell_j, Patch_k, m_{j,k} >$) and consists only in a change of the multiplicity following a binomial draw : $m_{(j,k)}  \leftarrow  m_{(j,k)}+ \mathcal{B} \left( m_{(j,k)}, P^{(birth)}_{(j,k)} \right)$.
 
 
 ### Event 2 - Cell death
@@ -27,6 +27,30 @@ A within-patch death event of a cell $j$ in a patch $k$ occurs with probability 
 Stresses $a_{i,k}$ depend on the niche in which the competition takes place. The cell’s susceptibility to the i<sup>th</sup> antibiotic depends on the set of ARGs held by the cell.  It is obtained as the product of $s_{l,k}= \prod_{q}s_{l, q}^{m_{q,j}}$ where $m_{q,j}$ represents the number of occurrence of the q<sup>th</sup> unique ARG in the cell $j$.  This formulation allows to represent ARGs providing no resistance ($s = 1$) or partial resistance ($0 < s <1$) whose accumulation can increase resistance. Although taking $s$ strictly equal to 0 is not permitted due to calculation constraints, (quasi-)complete resistance can be obtained by taking $s$ as small as computationally possible, so that additional ARGs against the same antibiotic provide no added benefit to the cell. 
 
 Just like the birth event, the death event is applied once per multiplicity edge connecting patches and cells and consists only in an update of its multiplicity following a binomial draw with probability $`P^{(death)}_{j,k}`$ : $`m_{(j,k)}  \leftarrow  m_{(j,k)}- \mathcal{B} \left( m_{(j,k)}, P^{(death)}_{j,k} \right)`$. 
+
+
+##  Plasmid dynamics
+
+### Event 3 - Plasmid conjugation
+
+A within-patch plasmid transfer event of a plasmid $p$ (= conjugative transfer of a plasmid from a donor to a recipient 
+cell) occurs in the patch $k$ following a mass-action law that stands for the probability of contact between cells as a function of the density of plasmid donors and recipients in the niche [@stewart1977; @lopatkin2017]. The effective probability that a compatible recipient accepts a plasmid is 
+$`P^{transfer}_{p,k} = \frac{n_{d,k}}{K_k} \left( 1- (1 - ρ_p) \right) ^{n_p}`$, where :  
+
+* $ρ_p$  is the plasmid’s nominal transfer probability, 
+* $n_{d,k}$ is the number of donors cells (i.e. cells containing at least one plasmid $p$) in the patch $k$, 
+* $K_k$ is the niche’s carrying capacity (treated as a volume), and 
+* $n_p$ is the average plasmid copy number among donors. 
+
+**Plasmid host ranges** are modeled using a restrictive range of recipient cells, materialized by a “Plasmid range edge” between a plasmid type and a chromosome: for a given plasmid, a recipient cell is a cell which carries one compatible chromosome, and which does not carry more than $max_count$ plasmids of the same archetype. 
+  
+The transfer event is applied once per putative recipient cell $j$ located in patch $k$ inwhich the plasmid was circulating. It consists in : 
+1. a binomial draw of cells actually receiving the plasmid $n_j ~ \mathcal{B} \left( m_{(j,k)}, P^{transfer}_{p,k} \right)$;
+2. if it does not exist yet, the creation of the variant cell $j’$ having the same content of the cell $j$ with an additional plasmid $p$; and 
+3. an update of multiplicities $`m_{(j,k)}  \leftarrow   m_{(j,k)} - n_j`$ and $`m_{(j',k)}   \leftarrow   m_{(j',k)}+ n_j`$.
+
+
+### Event 4 - Plasmid loss
 
 
 

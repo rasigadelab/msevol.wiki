@@ -59,4 +59,18 @@ the plasmid $p$, and per patch $k$ containing the cell $j$. It consists in :
 3. an update of multiplicities $`m_{(j,k)}  \leftarrow   m_{(j,k)}-n_j `$ and $`m_{(j',k)}   \leftarrow   m_{(j',k)}+ n_j`$.
 
 
+## Patch-to-patch dynamics
+
+### Event 5 - Bacterial migration
+
+Between-patches bacterial migration is possible for every pair of patches $<k, k’>$ related by a diffusion edge. Diffusion 
+occurs with the probability $`P^{diff}_{k \rightarrow k'}`$  attached to the diffusion edge. $`P^{diff}_{k \rightarrow k'}`$ corresponds to the probability that one individual cell located in niche $k$ migrates to the other linked niche$k’$. It is independent of the cell which actually migrates and depends only of the two niches. 
+
+The migration event is applied once per multiplicity edge $`E<Cell_j, Patch_k, m_{j,k}>`$ and per patch-to-patch diffusion edge $`E< Patch_k , Patch_{k’} , P^{diff}_{k \rightarrow k'}>`$. It consists in : 
+1. a binomial drawing of the number of moving cells $`n_j  ~ \mathcal{B} \left(m_{j,k}, P^{diff}_{k \rightarrow k'} \right)`$, 
+2. a creation of a new multiplicity edge $E<Cell_j, Patch_{k’}, m_{j,k’} =0 >$ if it does not already exist,  and 
+3. an update of both multiplicities $`m_{(j,k)} \leftarrow m_{(j,k)}-n_j`$ and $`m_{(j',k)}  \leftarrow   m_{(j',k)}+ n_j`$.
+
+To date, the diffusion network structure (i.e. edges and their associated probabilities) is fixed by the user at the beginning of the simulation.
+
 

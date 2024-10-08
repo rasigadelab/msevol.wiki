@@ -79,6 +79,7 @@ The properties of archetypes, summarized in tables below, are fixed by the user 
 
 ![msevol_properties_propagation_rules](https://github.com/user-attachments/assets/4040f962-5e7b-4a66-a469-31e5c5834894)
 
+> _The rounded symbols (x) and (+) denote respectively a multiplicative and an additive propagation rule. Multiplicative propagation means that any change δ of the edge multiplicity will be propagated by applying using "Property(Agent) ←  Property(Agent)* Property(Containee)^δ". (respectively Property(Agent)← Property(Agent)+ δ*Property(containee) for additive propagation). Note that the propagation of properties from the archetype to the agent is set to constant (represented by the rounded ‘=’ symbol). This propagation occurs only once when the agent is created (initially without any content) and serves to initialize its properties before any subsequent modulation through content assignment._
 <br>
 <br>
 <br>

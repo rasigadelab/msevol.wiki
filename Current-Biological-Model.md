@@ -110,6 +110,15 @@ This mimics a logistic growth, where cells compete for the niche resources. The 
 
 The "Birth" event is applied once per multiplicity edge connecting patches and cells (noted $E<Cell_j, Patch_k, m_{j,k} >$) and consists only in a change of the multiplicity following a binomial draw : $m_{(j,k)}  \leftarrow  m_{(j,k)}+ \mathcal{B} \left( m_{(j,k)}, P^{(birth)}_{(j,k)} \right)$.
 
+<br>
+
+<u> Figure : Logistic growth with fitness modulated by contents </u> 
+> _We simulated the competitive growth of four cells with the same basal growth probability (encoded by the same chromosomal archetype) but differing in ARG and plasmid contents. The first cell [green, solid line] was free of plasmids and ARGs (no growth penalization). The second cell [brown, dashed line] contained a chromosomal ARG (penalization only for ARG, 0.8). The third cell [blue, dotted line] carried a plasmid (penalization only for the plasmid backbone, 0.95). The fourth cell [pink, dot-dashed line] contained both a plasmid and an ARG (combined penalization for ARG and plasmid, 0.8 × 0.95). All other parameters (e.g., death, pressure, plasmid loss, or transfer) were set to neutral values to isolate the effects of growth. [A] Initial configuration [B] Results of one single run of t = 150 time steps. Corresponding R code can be found [here](https://github.com/rasigadelab/msevol/blob/master/examples/documentation/events_illustration/Base_events_scripts.R)_
+
+
+![msevol_basic_event_Growth](https://github.com/user-attachments/assets/36fc286a-889b-4b5b-af30-be2bf8aad31e)
+
+
 
 ### Event 2 - Cell death
 
@@ -122,6 +131,15 @@ A within-patch death event of a cell $j$ in a patch $k$ occurs with probability 
 Stresses $a_{i,k}$ depend on the niche in which the competition takes place. The cell’s susceptibility to the i<sup>th</sup> antibiotic depends on the set of ARGs held by the cell.  It is obtained as the product of $s_{l,k}= \prod_{q}s_{l, q}^{m_{q,j}}$ where $m_{q,j}$ represents the number of occurrence of the q<sup>th</sup> unique ARG in the cell $j$.  This formulation allows to represent ARGs providing no resistance ($s = 1$) or partial resistance ($0 < s <1$) whose accumulation can increase resistance. Although taking $s$ strictly equal to 0 is not permitted due to calculation constraints, (quasi-)complete resistance can be obtained by taking $s$ as small as computationally possible, so that additional ARGs against the same antibiotic provide no added benefit to the cell. 
 
 Just like the birth event, the death event is applied once per multiplicity edge connecting patches and cells and consists only in an update of its multiplicity following a binomial draw with probability $`P^{(death)}_{j,k}`$ : $`m_{(j,k)}  \leftarrow  m_{(j,k)}- \mathcal{B} \left( m_{(j,k)}, P^{(death)}_{j,k} \right)`$. 
+
+
+<u> Figure : Natural and antibiotic-induced death of bacterial cells </u> 
+> _We simulated the death of four cells, all with the same natural survival probability (encoded by identical chromosomal archetypes) but differing in ARG content, leading to varying susceptibility to antibiotic-induced death. The first cell [green, solid line] was ARG-free (no resistance); the second cell [brown, dashed line] carried an ARG conferring resistance to antibiotic A; the third cell [blue, dotted line] carried an ARG conferring resistance to antibiotic B; and the fourth cell [pink, dot-dashed line] possessed both ARGs. The four cells evolved in two independent environments: one without selection (natural death only) and one with antibiotics A and B. All other parameters (e.g., growth rate) were set to neutral to isolate the effects of death. [A] Initial configuration. [B] Results of a single run over 500 time steps. Corresponding R code can be found [here](https://github.com/rasigadelab/msevol/blob/master/examples/documentation/events_illustration/Base_events_scripts.R)_
+
+
+![msevol_basic_event_Death](https://github.com/user-attachments/assets/4c487297-71dc-4426-b6c9-307785848af9)
+
+<br>
 
 
 ##  Plasmid dynamics

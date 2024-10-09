@@ -15,6 +15,11 @@ Such nested systems are conveniently represented by inclusion trees. This is not
 
 By using MDAG, msevol seeks to balance between computational efficiency offered by population approaches and flexibility offered by Agent-based simulations. Large populations of similar elements are handled as a single element, both in memory and in computation. All stochastic events affecting this elements can be computed once at the population level, provided that there is an effective distribution of these changes to higher levels. Consequently, computational complexity is expected to increase only with the size of the MDAG, hence with the number of unique entities (MDAG nodes) and their connectivity (MDAG edges), rather than with the size of the population.
 
+<br>
+<br>
+ 
+![msevol_mdag_compression](https://github.com/user-attachments/assets/48233002-8316-407c-a256-c7b87f51ed05)
+
 
 ## Project overview
 

@@ -210,6 +210,48 @@ prm <- prm %>% plasmidRange(source = 0,target = 0)
 
 ```
 
+<br>
+
+
+# Checking the validity of a configuration
+
+All configuration except the declaration of the empty model can be performed in any order. Each function modifies a data table without validating the modification. It is the user's responsibility to ensure that there are no duplicate archetypes, agents, or edges, and that all 'source' and 'target' IDs in the 'edge' tables correspond to declared vertices.  It is therefore strongly advised to check the validity of your configuration using both visualization (via the `mse1.plot_graph` function) and the `mse1.diagnose_model` function, which checks for common configuration errors.
+
+##  Visualization
+
+The function `mse1.plot_graph` allows to visualize the configuration of a R *msevol* model object as an interactive "visNetwork" graph. This graph offers an intuitive and dynamic representation of the MDAG structure, making it easier to identify potential errors in the configuration setup. This function takes as input :
+
+* A model configuration (*mseprm*): the main input that defines the structure of the model to plot;
+* A vector specifying which categories of agents to display (*vertices_type*): the default includes all agent types, i.e., `vertices_type = c("Patch", "Cell", "Chromosome", "Plasmid", "Gene")`. All selected vertices are displayed as round nodes, labeled with their typed ID, and colored according to their type. 
+* A Boolean specifying whether archetypes should be displayed (*add_archetype*): by default, this is set to TRUE. Only archetypes of selected *vertices_type* are represented, as rectangular nodes colored according to their types. They are labelled with their typed ID and the values of their attributes.
+* A vector specifying which categories of edges to display (*edges_type*): the default includes all edge types, i.e. `edges_type = c("inclusion", "plasmid_range", "diffusion")`. Note that plasmid range edges are only shown if archetypes are explicitly represented, and diffusion edges are displayed only when patches are visualized.
+* A vector specifying the color for each vertex type (*color_map*): by default, patches are orange, cells are yellow, chromosomes are green, plasmids are blue, and genes are red. Colors must be provided as hexadecimal codes (e.g. #FF7043 for patches) so that transparency can be applied when plotting archetypes in the same color.
+* A string specifying the layout of the graph (*layout*): this can be "hr" (hierarchical layout), "fr" (Fruchterman-Reingold layout), or "free" (no specified layout). Note that default "hr" layout merges all edges between two nodes into a single edge, which can obscure proper visualization of unbalanced bidirectional patch-to-patch diffusion. 
+
+The function plots the network in the R viewer and returns the "visNetwork"  graph for further display customization if desired.
+
+```
+## Default visualization of the graph
+mse1.plot_graph(prm)
+```
+
+
+## Non-exhaustive diagnosis
+The function `mse1.diagnose_graph` examines a model configuration for common errors that may prevent the simulator from running correctly. It checks for: 
+* duplicated typed IDs; 
+* duplicated edges (i.e. edges with identical type, source, and target, regardless of their attributes); and 
+*  the actual existence of 'source' and 'target' vertices for every declared edge. Additionally, it verifies that a 'plasmidRange' edge exists for any declared plasmid archetype with a non-zero transfer rate. 
+
+```
+## Diagnosis of a configuration
+mse1.diagnose_model(prm)
+
+```
+
+This function displays warnings directly in the R console when an issue is detected. Examples of common errors in configuration can be found in the R script [msevol_frequent_configuration_errors.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_frequent_configuration_errors.R).
+
+
+
 
 
 

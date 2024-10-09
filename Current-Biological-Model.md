@@ -118,7 +118,7 @@ The "Birth" event is applied once per multiplicity edge connecting patches and c
 
 ![msevol_basic_event_Growth](https://github.com/user-attachments/assets/36fc286a-889b-4b5b-af30-be2bf8aad31e)
 
-
+<br>
 
 ### Event 2 - Cell death
 
@@ -132,6 +132,7 @@ Stresses $a_{i,k}$ depend on the niche in which the competition takes place. The
 
 Just like the birth event, the death event is applied once per multiplicity edge connecting patches and cells and consists only in an update of its multiplicity following a binomial draw with probability $`P^{(death)}_{j,k}`$ : $`m_{(j,k)}  \leftarrow  m_{(j,k)}- \mathcal{B} \left( m_{(j,k)}, P^{(death)}_{j,k} \right)`$. 
 
+<br>
 
 <u> Figure : Natural and antibiotic-induced death of bacterial cells </u> 
 > _We simulated the death of four cells, all with the same natural survival probability (encoded by identical chromosomal archetypes) but differing in ARG content, leading to varying susceptibility to antibiotic-induced death. The first cell [green, solid line] was ARG-free (no resistance); the second cell [brown, dashed line] carried an ARG conferring resistance to antibiotic A; the third cell [blue, dotted line] carried an ARG conferring resistance to antibiotic B; and the fourth cell [pink, dot-dashed line] possessed both ARGs. The four cells evolved in two independent environments: one without selection (natural death only) and one with antibiotics A and B. All other parameters (e.g., growth rate) were set to neutral to isolate the effects of death. [A] Initial configuration. [B] Results of a single run over 500 time steps. Corresponding R code can be found [here](https://github.com/rasigadelab/msevol/blob/master/examples/documentation/events_illustration/Base_events_scripts.R)_
@@ -158,9 +159,19 @@ $`P^{transfer}_{p,k} = \frac{n_{d,k}}{K_k} \left( 1- (1 - ρ_p) \right) ^{n_p}`$
 **Plasmid host ranges** are modeled using a restrictive range of recipient cells, materialized by a “Plasmid range edge” between a plasmid type and a chromosome: for a given plasmid, a recipient cell is a cell which carries one compatible chromosome, and which does not carry more than $maxcount$ plasmids of the same archetype. 
   
 The transfer event is applied once per putative recipient cell $j$ located in patch $k$ inwhich the plasmid was circulating. It consists in : 
-1. a binomial draw of cells actually receiving the plasmid $n_j ~ \mathcal{B} \left( m_{(j,k)}, P^{transfer}_{p,k} \right)$;
+1. a binomial draw of cells actually receiving the plasmid $`n_j ~ \mathcal{B} \left( m_{(j,k)}, P^{transfer}_{p,k} \right)`$;
 2. if it does not exist yet, the creation of the variant cell $j’$ having the same content of the cell $j$ with an additional plasmid $p$; and 
 3. an update of multiplicities $`m_{(j,k)}  \leftarrow   m_{(j,k)} - n_j`$ and $`m_{(j',k)}   \leftarrow   m_{(j',k)}+ n_j`$.
+
+<br>
+
+<u> Figure : Within-patch plasmid conjugative transfer </u> 
+> _We simulated the transfer of a single plasmid circulating in a patch occupied by four cell strains: one strain initially carrying the plasmid [green, solid line], the same strain without the plasmid [green, dashed line], a strain from another species initially plasmid-free but capable of accepting the plasmid [brown, solid line], and a strain that cannot accept it [blue, solid line]. All parameters, except for the plasmid transfer probability, were set to neutral to isolate the effects of conjugation. [A] Initial configuration. [B] Dynamics of the cell populations based on their chromosome and plasmid content, resulting from a single run over 1,500 time steps. Note that plasmid-free strains capable of receiving the plasmid were progressively replaced by their plasmid-bearing counterparts, while the 'blue' strain never acquired the plasmid. [C] Verification that the effective number of plasmid transfers per time step (grey line) matches the expected number, based on the dynamics of donor and recipient cells within the patch. Corresponding R code can be found [here](https://github.com/rasigadelab/msevol/blob/master/examples/documentation/events_illustration/Base_events_scripts.R)_
+
+
+![msevol_basic_event_Conjugation](https://github.com/user-attachments/assets/07a482fd-03b2-446c-a7ef-2f84abcee249)
+
+<br>
 
 
 ### Event 4 - Plasmid loss
@@ -170,6 +181,16 @@ the plasmid $p$, and per patch $k$ containing the cell $j$. It consists in :
 1. a binomial draw of the number cell actually loosing the plasmid $`n_j ~ \mathcal{B} \left(m_{(j,k)}, P^{loss}_{p} \right)`$; 
 2. if it does not exist yet, the creation of the variant cell $j’$ having the same content of the cell $j$ less one plasmid $p$ and located in patch $k$ with multiplicity $m_{(j’,k)} = 0$; and 
 3. an update of multiplicities $`m_{(j,k)}  \leftarrow   m_{(j,k)}-n_j `$ and $`m_{(j',k)}   \leftarrow   m_{(j',k)}+ n_j`$.
+
+<br>
+
+<u> Figure : Plasmid loss </u> 
+> _We simulated the loss of a single plasmid initially carried by a strain in 5 copies [red line]. All parameters, except for the plasmid loss probability, were set to neutral to isolate the effects of segregation. [A] Initial configuration. [B] Dynamics of the cell populations based on their plasmid count. Cells progressively diversified into populations carrying 4 to 0 plasmids. Note that diversification occurred at a rate independent of the number of plasmids in each cell, as only one plasmid could be lost per cell per event. Corresponding R code can be found [here](https://github.com/rasigadelab/msevol/blob/master/examples/documentation/events_illustration/Base_events_scripts.R)_
+
+
+![msevol_basic_event_PlasmidLoss](https://github.com/user-attachments/assets/c47336de-4435-4329-b3b2-5cee11bf2fea)
+
+<br>
 
 
 ## Patch-to-patch dynamics
@@ -186,4 +207,13 @@ The migration event is applied once per multiplicity edge $`E<Cell_j, Patch_k, m
 
 To date, the diffusion network structure (i.e. edges and their associated probabilities) is fixed by the user at the beginning of the simulation.
 
+<br>
 
+<u> Figure : Patch-to-patch bacterial cell diffusion </u> 
+> _We simulated the diffusion of a strain initially occupying a single patch. All parameters, except for the diffusion rate, were set to neutral to isolate the effects of bacterial migration. [A] Initial configuration. [B] Dynamics of the cell population based on their patch location. Note the equilibrium between patches with symmetrical diffusion, while the final patch, only submitted to incoming diffusion, trapped all the cells within it.
+ Corresponding R code can be found [here](https://github.com/rasigadelab/msevol/blob/master/examples/documentation/events_illustration/Base_events_scripts.R)_
+
+
+![msevol_basic_event_Cell_Migration](https://github.com/user-attachments/assets/7598a646-dfe3-448b-a0aa-813cde152cad)
+
+<br>

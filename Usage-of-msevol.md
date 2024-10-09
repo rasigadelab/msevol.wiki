@@ -4,7 +4,7 @@ In this section, we will demonstrate how to use *msevol* with a simple toy model
 Running a simulation involves the following steps:
 1. [Set up](#Pre-simulation-instructions)
 2. [Model initialization](#Configure-a-new-model)
-3. [Check configuration]
+3. [Check configuration](#Checking-the-validity-of-a-configuration)
 4. [Run the simulation]
 
 
@@ -249,6 +249,41 @@ mse1.diagnose_model(prm)
 ```
 
 This function displays warnings directly in the R console when an issue is detected. Examples of common errors in configuration can be found in the R script [msevol_frequent_configuration_errors.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_frequent_configuration_errors.R).
+
+<br>
+
+
+# Running a single simulation
+
+Once the model is configured, the simulation is launched using the R function `mse_run` with the arguments :
+* *prm* that specifies the initial configuration.
+* *path* that defines the name used by the simulator to create folders for storing input (`bin/path_in`) and output (`bin/path_out`) .csv files. If these folders already exist, they will be overwritten without warning.
+* *n_steps* and *n_writes* that specify, respectively, the number of steps to run between each intermediate save of the evolving model state and the total number of saves. For example, with n_steps = 100 and n_writes = 2, the simulation will run for a total of 200 time steps and model states will be saved at t = 0, 100, and 200.
+* *s1* and *s2* that represent two random seeds used for random number generation.
+
+
+```
+# Performing a single simulation
+
+res <- mse_run(prm, path = "toy_example", n_steps = 1,
+               n_writes =5000, 
+               s1 = sample(1e9, 1),
+               s2 = sample(1e9, 1))
+```  
+
+The `mse_run` function converts the initial R *prm* configuration into a format readable by the executable. Specifically, it writes the 22 .csv data files into the folder "bin/toy_example_in". The C++ core simulator then reads these files and generates 22 corresponding output .csv files in the folder "bin/toy_example_out", which append the `n_writes` intermediate configurations, along with an additional 'step' column indicating the save time. Finally, the R simulation function parses the output folder and creates the R res object, that can be handled by R to analyze the simulations.
+
+<br>
+
+The function `mse1.cleanup_csv` can be called after a run to delete all .csv files if they are no longer needed, to prevent the accumulation of multiple small files.
+
+```
+## delete input and output .csv tables generated in the 'bin' folder by the
+## execution of the simulator
+
+mse1.cleanup_csv("toy_example")
+
+```
 
 
 

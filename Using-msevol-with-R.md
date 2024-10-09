@@ -6,8 +6,10 @@ Running a simulation involves the following steps:
 1. [Set up](#Pre-simulation-instructions)
 2. [Model initialization](#Configure-a-new-model)
 3. [Check configuration](#Checking-the-validity-of-a-configuration)
-4. [Run the simulation](#Running-a-single-simulation)
+4. [Run the simulation](#Running-a-single-simulation)  (if repeated runs are needed, see [Running several simulation in parallel](#))
 5. [Output analysis](#Analyzing-the-simulation-R-output)
+6. [Starting a new simulation from the output ("Hot restart")](#Hot-restart)
+
 
 
 # Toy scenario
@@ -435,8 +437,50 @@ p2 <- ggplot(data = n_cells ,
     scale_colour_manual(name = "Cell type",
                         values = RColorBrewer::brewer.pal(4, "Dark2"))
 
+```
+
+<br>
+
+
+# Hot restart
+
+It may be advantageous to design modeling scenarios where parameters evolve over time, such as fluctuating selective pressures across different patches. Currently, this type of scenario cannot be directly simulated using one single C++ run. However, it can be implemented in R with some adjustments to the regular output, including (1) the formatting the new configuration based on the final state from a run with fixed parameters, and (2) the merge of the successive outputs into one single output.
+
+The function `mse1.extract_prm_from_mseres(mseres, step)` takes as input a single run output from R (which includes the graph state at multiple time points) and a specified step to extract. It returns a well-structured graph state for that specific time step. The tables in this object can then be updated either directly (e.g. by modifying intrinsic features of certain archetypes or adjusting the edge multiplicity) or via configuration functions, allowing the creation of new agents or new edges.
+
+The new simulation run, based on the updated configuration, starts at time zero. The function `mse1.shift_step(mseres, shift_in_step = 0)` adjusts all the time steps in the new result so that this output can be seamlessly appended to previous runs using the function `mse1.merge_res(first, second)` without creating temporal overlaps, excepting the time of "restart". The resulting object can  then be analyzed as a single run result using the previously described `count_in`, `count_from` and `mse1.describe_cells` functions. 
+
+
+Using the toy example as a starting point, the code below simulates the scenario in which a second antibiotic is introduced into the first patch after 5000 time steps (i.e. at the end of the previous run).
 
 ```
+## Extraction of the new input
+new_prm <- mse1.extract_prm_from_mseres(res, step = 5000)
+
+## modification of the pressure of patch ID = 0
+new_prm$Vertex_PatchArchetype[id ==0, pressure.1:= 0.01]
+
+## Verification of the new configuration
+mse1.plot_graph(new_prm)
+
+
+## Re-run the simulation with clean_up
+new_res  <- mse_run(new_prm, 
+                    path = "toy_example_run2", 
+                    n_steps = 1,
+                    n_writes =5000, 
+                    s1 = sample(1e9, 1),
+                    s2 = sample(1e9, 1))
+
+mse1.cleanup_csv("toy_example_run2")
+
+
+## Merging results
+res <- mse1.merge_res(res, 
+                      mse1.shift_step(new_res, 5000))
+
+```
+
 
 
 

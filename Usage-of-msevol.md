@@ -1,11 +1,13 @@
-<br>
-In this section, we will demonstrate how to use *msevol* with a simple toy model that includes at least one instance of each type of admissible agent and edge, in order to illustrate how to configure a model with R. The corresponding R script can be found in the script [msevol_toy_example.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_toy_example.R) of the GitHub repository. 
+> In this section, we will demonstrate how to use *msevol* with a simple toy model that includes at least one instance of each type of admissible agent and edge, in order to illustrate how to configure a model with R. The corresponding R script can be found in the script 
+[msevol_toy_example.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_toy_example.R) of the GitHub repository. 
+
 
 Running a simulation involves the following steps:
 1. [Set up](#Pre-simulation-instructions)
 2. [Model initialization](#Configure-a-new-model)
 3. [Check configuration](#Checking-the-validity-of-a-configuration)
-4. [Run the simulation]
+4. [Run the simulation](#Running-a-single-simulation)
+5. [Output analysis](#Analyzing-the-simulation-R-output)
 
 
 # Toy scenario
@@ -284,6 +286,161 @@ The function `mse1.cleanup_csv` can be called after a run to delete all .csv fil
 mse1.cleanup_csv("toy_example")
 
 ```
+
+<br>
+
+# Analyzing the simulation R output
+
+## Following the size of the unique populations of agents (= element count)
+
+The simulation output captures the ecosystem dynamics as a series of appended MDAG graph configurations, stored in data tables formatted like relational databases. This representation enables tracking the population size of agents with a given typed ID over time, within their various direct or higher-level containers.
+
+The total count of all agents of a given type (e.g. cells) **within their direct containers** of a fixed type (e.g. patches) can be obtained using the function `count_from(left, right, mgraph)`. Here, *left* refers to the type of the contained agent, while *right* specifies the type of the direct container agent. *mgraph* is the multigraph R object resulting from the simulation. This function simply returns the table *Edges_left_right_Multiplicity*, where the number of agents in a direct container corresponds to the edge multiplicity.
+
+The total count of all agents of a given type (e.g. genes) **within an indirect container** of a fixed type (e.g. patches) can be obtained through successive calls to the function `count_in(l, right, graph)`. In this case,   *l* is a table that provides the number of agents in a type of container L (e.g. the results from `count_from("Plasmid", "Cell", res)`,  or any result of previous call of `count_in`), and *right* specifies the type of the direct containers of L (e.g. 'Patch'). 
+
+```
+##----------------------------------------------------##
+## Examples of count_from and count_in usages 
+##----------------------------------------------------##
+
+
+## Number of cells in patches (direct estimation)
+n_cells_in_patches <- count_from("Cell", "Patch", res)
+
+
+## Number of plasmids in patches (indirect estimation)
+n_plasmids_in_patches <- 
+  count_from("Plasmid", "Cell",  res) %>%
+  count_in("Patch", res)
+
+
+## Number of genes in patches (indirect estimation)
+## Genes can be located on either chromosomes or plasmids, allowing for multiple 
+## pathways from genes to patches. Note that in this case, the user must combine 
+## both plasmidic and chromosomal gene results, either at the cell level
+## or directly at the patch level (see code below).
+
+n_genes_in_chrom_in_patches <-  
+  count_from("Gene", "Chromosome",  res) %>%
+  count_in("Cell", res) %>% 
+  count_in("Patch", res)
+  
+
+n_genes_in_plas_in_patches <-
+  count_from("Gene", "Plasmid",  res) %>%
+  count_in("Cell", res) %>%
+  count_in("Patch", res)
+
+
+n_genes_in_patches <-
+  rbind(n_genes_in_chrom_in_patches,
+        n_genes_in_plas_in_patches)[
+          ,
+          .(multiplicity = sum(multiplicity)),
+          by = list(Gene, Patch, step)]
+
+```
+
+The output consists of tables where the first column (named after the type of the containee agents) contains a set of containee’s typed IDs, the second column (named after the type of the container agents) contains a set of container’s typed IDs, the third column (named ‘multiplicity’) contains the number of containee IDs nested in each container ID, and the fourth column (named ‘step’) contains the time step. Note that, except in a few specific cases, the tables only include entries with non-zero multiplicity (i.e., not all possible combinations of containee ID, container ID, and step are included), so direct computation of summary statistics may be biased without prior table completion (with the function `mse1.add_zero_step(dt)` for instance).
+
+
+## Fusion of Cell IDs representing the same cell population
+
+During a simulation, any agent whose total count in the ecosystem drops to zero after an event is removed. If the same agent reappears later, a new agent is created with a different index (note that a previously used type index is never reused). Consequently, it may be necessary to group the indices representing the same populations in order to track the complete dynamics of a given agent population. 
+
+With the current biological model, this phenomenon only concerns cells that can lose plasmids and then reacquire them. The diversity of cells can be explored  using the function `mse1.describe_cells(res)`, which returns a data table with the following columns:
+* **Cell**, containing the cell IDs recorded during a simulation
+* **first**, containing the first recorded time step of detection
+* **last**, containing the last recorded time step of detection
+* **CellArchetype**, containing the typed ID of the associated cell archetype
+* **Chromosome_idx** (where idx is a chromosome type ID) and **Plasmid_idy** (where idy is a plasmid type ID), describing the direct content of the cell in a wide format
+* **CellPrototype**, defining indexes based on content (including the archetype). 
+
+> Note that different cell IDs with the same prototype cannot overlap in time.
+
+```
+## Cells diversity observed during the simulation
+cells_description <- mse1.describe_cells(res)
+
+```
+
+> Remark : User that would like to combine several individual runs is advised to manually add a label instead of keeping directly the 'CellPrototype' information. Indeed, although the grouping does not change between different run, the integer used as prototype depends on the apparition time of the agent, that may differ from run to run.
+
+```
+## Example of manual annotation for further use (plot color, between-run comparison)
+
+cells_description[Chromosome_0== 1 & Plasmid_0 == 0, cell_label:= "Ch0"]
+cells_description[Chromosome_0== 1 & Plasmid_0 > 0, cell_label:= paste0("Ch0 + ", Plasmid_0, " plas", sep = "")]
+cells_description[Chromosome_1== 1 & Plasmid_0 == 0, cell_label:="Ch1"]
+cells_description[Chromosome_1== 1 & Plasmid_0 > 0, cell_label:= paste0("Ch1 + ", Plasmid_0, " plas", sep = "")]
+
+```
+
+
+
+##  Visualizing the dynamics
+
+The resulting 'count' and 'cell' description data tables can then be used to plot the dynamical behavior of any given simulated agents. The following examples demonstrate how to visualize cell dynamics from a single simulation of the toy example, using the R visualization package ggplot2.
+
+```
+##------------------------------------------------------------------------
+## Within-patch cell dynamics
+##------------------------------------------------------------------------
+
+## Data formatting : merging n_cells_in_patches and cell_dynamics
+
+n_cells_in_patches <- merge(n_cells_in_patches, 
+                            cells_description[, c("Cell", "cell_label")], 
+                            by = "Cell")
+
+
+## Plotting within patch cells dynamics
+p1 <- ggplot(data = n_cells_in_patches , 
+               mapping = aes(x = step, y = multiplicity, 
+                             group = interaction(cell_label, Patch),
+                             color = cell_label))+
+    geom_line(linewidth = 1.2)+
+    xlab("Time (in step)")+
+    ylab("Cell count")+
+    theme_bw()+
+    facet_wrap("Patch")+
+    scale_colour_manual(name = "Cell type",
+                        values = RColorBrewer::brewer.pal(4, "Dark2"))
+
+plot(p1)
+
+
+##------------------------------------------------------------------------
+## Total cell dynamics (sum on all patches)
+##------------------------------------------------------------------------
+## Please refer the data.table package documentation to manipulate
+## “count” tables (https://cran.r-project.org/web/packages/data.table/index.html)
+
+
+## computing 
+
+n_cells <- n_cells_in_patches[, .(multiplicity = sum(multiplicity)),
+                              by = list(cell_label, step)]
+
+## plot
+p2 <- ggplot(data = n_cells , 
+               mapping = aes(x = step, y = multiplicity, 
+                             group = cell_label,
+                             color = cell_label))+
+    geom_line(linewidth = 1.2)+
+    xlab("Time (in step)")+
+    ylab("Cell count")+
+    theme_bw()+
+    scale_colour_manual(name = "Cell type",
+                        values = RColorBrewer::brewer.pal(4, "Dark2"))
+
+
+```
+
+
+
+
 
 
 

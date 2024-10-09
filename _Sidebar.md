@@ -5,7 +5,7 @@
 
 # Usage
 * Download and Setup
-* [Using *msevol* with R](https://github.com/rasigadelab/msevol/wiki/Usage-of-msevol)
+* [Using *msevol* with R](https://github.com/rasigadelab/msevol/wiki/Using-msevol-with-R)
 
 # Examples
 * Basics

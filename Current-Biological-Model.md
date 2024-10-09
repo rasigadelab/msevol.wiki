@@ -1,4 +1,4 @@
-This section describes the biological model implemented in the pilot version of the *msevol* simulator. As explained in (Link to Formalism), this model includes:
+This section describes the biological model implemented in the pilot version of the *msevol* simulator. As explained [here](https://github.com/rasigadelab/msevol/wiki/Basics-of-the-msevol-formalism), this model includes:
 * a set of [admissible agents, their associated properties, and the admissible schema graph](#Agents-Properties-and-Admissible-Schema-Graph)
 * a set of [stochastic events](#Biological-Events) controlling the dynamics of these agents.
 

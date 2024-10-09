@@ -1,22 +1,19 @@
-> In this section, we will demonstrate how to use *msevol* with a simple toy model that includes at least one instance of each type of admissible agent and edge, in order to illustrate how to configure a model with R. The corresponding R script can be found in the script 
+# Toy scenario
+
+In this section, we will demonstrate how to use *msevol* with a simple toy model that includes at least one instance of each type of admissible agent and edge, in order to illustrate how to configure a model with R. The corresponding R script can be found in the script 
 [msevol_toy_example.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_toy_example.R) of the GitHub repository. 
 
+Briefly, the toy model simulates a bacterial strain being either sensitive or resistant to two antibiotics.  Moderate resistance to the first antibiotic is conferred by a chromosomal resistance gene, while near-complete resistance to the second antibiotic is encoded by a conjugative resistance plasmid carrying a resistance gene. This multi-drug resistant bacterial cell can circulate between two interconnected patches (or metapopulations), each exposed to a different antibiotic.
 
 Running a simulation involves the following steps:
 1. [Set up](#Pre-simulation-instructions)
 2. [Model initialization](#Configure-a-new-model)
 3. [Check configuration](#Checking-the-validity-of-a-configuration)
-4. [Run the simulation](#Running-a-single-simulation)  (if repeated runs are needed, see [Running several simulation in parallel](#))
+4. [Run the simulation](#Running-a-single-simulation)  (if repeated runs are needed, see [Running several simulation in parallel](#Parallel-simulations))
 5. [Output analysis](#Analyzing-the-simulation-R-output)
 6. [Starting a new simulation from the output ("Hot restart")](#Hot-restart)
 
-
-
-# Toy scenario
-
-Briefly, the toy model simulates a bacterial strain being either sensitive or resistant to two antibiotics.  Moderate resistance to the first antibiotic is conferred by a chromosomal resistance gene, while near-complete resistance to the second antibiotic is encoded by a conjugative resistance plasmid carrying a resistance gene. 
-
-This multi-drug resistant bacterial cell can circulate between two interconnected patches (or metapopulations), each exposed to a different antibiotic.
+(see resulting outputs at the [end](#Outputs) of this tutorial)
 
 
 # Pre-simulation instructions
@@ -482,11 +479,116 @@ res <- mse1.merge_res(res,
 ```
 
 
+# Parallel simulations
+*msevol* is a stochastic framework, thus running simulations in parallel can be useful to rapidly perform multiple repetitions accounting for the inherent randomness. Below is a basic, repetitive run of the toy example: the parallel execution is easily managed using R packages (specifically `foreach` and `doParallel`). The only points the user needs to be mindful of are:
+* during the run, ensure that each core is assigned a different storage directory to avoid conflicts between runs.
+* during the analysis, ensure the correct correspondence between the Cell IDs (e.g. common label based on cell's contents).
+
+```
+##---------------------------------------------------------
+## Example of parallel, repeated runs of the toy example
+##---------------------------------------------------------
 
 
+## Load R package for parallel computing
+library(foreach)
+library(doParallel)
 
 
+## Initialize cluster (here max 5)
+n_cores <- min(c(5, detectCores()[1]-1))
+cl <- makeCluster(n_cores)
+registerDoParallel(cl)
 
+
+## Parallel execution of the same model
+N_repetition <- 10
+results <- foreach(i = 1:N_repetition, 
+                   .packages = c("data.table", "tidyr")) %dopar% {
+                     
+                     ## Specify the 'res' temporary folder
+                     csvres_folder_i <- paste("toy_example_parallel_", i, sep = "") 
+                     
+                     ## run the simulation (with cleaning !!!!)
+                     res_i <- mse_run(prm, csvres_folder_i, 1, 5000, s1 = sample(1E9,1))
+                                          mse1.cleanup_csv(csvres_folder_i)
+                     
+                     ## Export results
+                     res_i
+                   }
+
+
+## stop cluster
+registerDoSEQ()
+stopCluster(cl)
+
+
+## Analyse results - Within-patch dynamics
+
+n_cells_per_patches <- rbindlist(
+    lapply(results,
+           function(mylist){
+             
+             ## cell count
+             n_cells <- count_from("Cell", "Patch", mylist)
+             
+             ## cell annotation
+             cell_desc <- mse1.describe_cells(mylist)
+             
+             cell_desc[Chromosome_0== 1 & Plasmid_0 == 0,cell_label:= "Ch0"]
+             
+             cell_desc[Chromosome_0== 1 & Plasmid_0 > 0, 
+                       cell_label:= paste0("Ch0 + ", Plasmid_0,  " plas", sep = "")]
+             
+             cell_desc[Chromosome_1== 1 & Plasmid_0 == 0,cell_label:="Ch1"]
+             
+             cell_desc[Chromosome_1== 1 & Plasmid_0 > 0, 
+                       cell_label:= paste0("Ch1 + ",  Plasmid_0, " plas", sep = "")]
+             
+             
+             n_cells  <- merge(n_cells,cell_desc [, c("Cell", "cell_label")],by = "Cell")
+             return(n_cells)
+           }),
+    idcol = "repetition")
+
+## Plot
+ggplot(data = n_cells_per_patches, 
+       mapping = aes(x = step, y = multiplicity, 
+                     group = interaction(cell_label, Patch, repetition),
+                     color = cell_label))+
+  geom_line()+
+  xlab("Time (in step)")+
+  ylab("Cell count")+
+  theme_bw()+
+  facet_wrap("Patch", ncol = 1, nrow = 2)+
+  scale_colour_manual(name = "Cell type",
+                      values = RColorBrewer::brewer.pal(4, "Dark2"))
+
+```
+
+<br>
+
+
+# Outputs
+
+Let us recall that the model simulates the dynamics of two cell lines: one strain fully sensitive to antibiotics (carrying chromosome 0 with no ARGs or plasmids; represented by the green, solid line) and one strain resistant to two antibiotics (carrying chromosome 1 with an ARG responsible for resistance to antibiotic A, and a plasmid with an ARG providing resistance to another antibiotic B; represented by the pink, solid line). Initially, both cell lines evolve in a patch with selective pressure from antibiotic A only (Patch 0) and can migrate from Patch 0 to another patch with selective pressure from antibiotic B only (Patch 1). 
+
+Figure [D] illustrates the result of the first single run (left = temporal dynamics of the cells across the entire environment, right = within-patch dynamics). It can be observed that both cell lines initially grow but are progressively replaced by two new cell lines derived from the original ancestors: one cell line resistant only to antibiotic A (i.e. carrying chromosome 1 with the A-resistant ARG), derived from the multi-resistant cells by losing the costly, unnecessary plasmid in Patch 0 (blue, solid line); and one cell line resistant only to antibiotic B (i.e. carrying the sensitive chromosome 0 and the B-resistant plasmid), derived from the sensitive cells through acquisition of a resistant plasmid in Patch 1 (maroon, solid line). 
+
+Figure [E] illustrates the results of 10 parallel run of the same initial configuration. Same dynamics are observed.
+
+Figure [F] illustrates the result of the "hot restart", in which simulation [D] was used to start a new run in which a pressure B was introduced at time = 5000 to patch 0 (in addition to pressure A initially present in this patch).  One can observe that in patch 0,  cells with chromosomal A-resistance were progressively replaced by cells carrying the B-resistance, the winner being the strain carrying both the A-resistant chromosome and the B-resistant plasmid.
+
+<br>
+
+<u> Figure: Toy example </u>
+
+> _The following figure illustrates the simulated ecosystem, including the nested view of the initial configuration [A] its msevol MDAG representation [B], and the cells observed during the run [C]. [D] represents results of a single run; [E] = results of 10 repeated runs; [F] = addition of the second pressure in patch 0 at t= 5000)._
+
+![msevol_toy_example](https://github.com/user-attachments/assets/0ebf78a9-b9f9-4c56-9433-87b45180c726)
+
+
+<br>
 
 
 

@@ -163,6 +163,41 @@ prm <- emptymodel() %>%
 <br>
 
 # 7. Within-patch plasmid transfer
+
+The seventh model is very similar to model 6. It includes an additional patch containing only recipient cells without plasmid. While the cells can accept the plasmid, they are unable to acquire it as they are not in direct contact with it.
+
+
+```
+## Within-patch plasmid transfer : model configuration
+
+# model parameters
+plasmid_transfer <- 0.01
+plasmid_maxcount <- 5
+capacity <- 1e9
+popsize_plasmid <- 1e7
+
+
+prm <- emptymodel() %>%
+  plasmidArchetype(0, loss = 0.0, transfer = 0.01, max_count = 5, 1.0) %>%
+  plasmid(0, 0) %>%
+  chromosomeArchetype(0, fitness = 0.0, survival = 1.0) %>% chromosome(0, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>% cell(1,0) %>%
+  patchArchetype(0, 1E9, c(0.0, 0.0)) %>% patch(0, 0) %>% patch(1, 0) %>%
+  assign("Plasmid", 0, "Cell", 1, mult = 1) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Chromosome", 0, "Cell", 1) %>%
+  assign("Cell", 1, "Patch", 0, 1E7) %>%
+  assign("Cell", 0, "Patch", 0, 1E9-1E7) %>%
+  assign("Cell", 0, "Patch", 1, 1E9-1E7) %>%
+  plasmidRange(0, 0)
+
+```
+
+
+
+
+
+
 # 8. Plasmid range
 # 9. Plasmid limitation
 # 10. Patch-to-patch bacterial transmission

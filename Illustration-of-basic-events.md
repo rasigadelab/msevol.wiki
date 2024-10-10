@@ -344,15 +344,51 @@ prm <- emptymodel() %>%
 
 # 11. Fitness costs induced by resistance gene and plasmids
 
-This scenario simulates the competitive growth of four cells with the same basal growth probability (i.e. encoded by the same chromosomal archetype, with a basal growth probability of 0.1) but differing in ARG and plasmid contents : 
-* the first cell (represented in green, solid line in the figure below) is free of plasmids and ARGs (i.e. no growth penalization); 
-* the second cell (brown, dashed line) contains a chromosomal ARG (i.e. growth penalization of 0.8); 
-* the third cell (blue, dotted line) carries one copy of an ARG-free plasmid (i.e. growth penalization of 0.95, corresponding to the fitness of the plasmid backbone); 
-* the fourth cell (pink, dot-dashed line) contains  one copy of an ARG-bearing plasmid (i.e. combined growth penalization for both ARG and plasmid, 0.8 × 0.95). All other parameters (e.g. survival, pressure, plasmid loss, or transfer) were set to neutral values to isolate the effects of growth. 
+Finally, the eleventh model illustrates the fitness growth penalization imposed by ARG and/or plasmids to the cell. This scenario simulates the competitive growth of four cells with the same basal growth probability (i.e. encoded by the same chromosomal archetype, with a basal growth probability of 0.1) but differing in ARG and plasmid contents : 
+* the first cell is free of plasmids and ARGs (i.e. no growth penalization); 
+* the second cell contains a chromosomal ARG (i.e. growth penalization of 0.8); 
+* the third cell carries one copy of an ARG-free plasmid (i.e. growth penalization of 0.95, corresponding to the fitness of the plasmid backbone); 
+* the fourth cell contains  one copy of an ARG-bearing plasmid (i.e. combined growth penalization for both ARG and plasmid, 0.8 × 0.95). All other parameters (e.g. survival, pressure, plasmid loss, or transfer) were set to neutral values to isolate the effects of growth. 
 
-The following code describes how to configure the model : 
+Cells are assumed to grow independently from each other in their own patch, or together is one additional patches in which they compete for resources.
+
+
+```
+## Fitness modulation : model configuration
+
+prm <- emptymodel() %>%
+  geneArchetype(0, c(1.0, 1.0), fitness = 0.8) %>% gene(0, 0) %>%
+  chromosomeArchetype(0, fitness = 0.1, survival = 1.0) %>%
+  chromosome(0, 0) %>% chromosome(1,0)%>%
+  plasmidArchetype(0, 0.0, 0.0, 1, fitness = 0.95) %>%
+  plasmid(0, 0) %>% plasmid(1, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>% cell(1,0)%>% cell(2,0)%>%cell(3,0) %>%
+  patchArchetype(0, 1E9, c(0.0, 0.0)) %>%
+  patch(0, 0) %>% patch(1, 0) %>% patch(2, 0) %>%patch(3, 0) %>%
+  patch(4, 0) %>%
+  assign("Gene", 0, "Chromosome", 1) %>%
+  assign("Gene", 0, "Plasmid", 1) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Chromosome", 1, "Cell", 1) %>%
+  assign("Chromosome", 0, "Cell", 2) %>%
+  assign("Chromosome", 0, "Cell", 3) %>%
+  assign("Plasmid", 0, "Cell", 2) %>%
+  assign("Plasmid", 1, "Cell", 3) %>%
+  assign("Cell", 0, "Patch", 0, 1E3)%>%
+  assign("Cell", 1, "Patch", 1, 1E3)%>%
+  assign("Cell", 2, "Patch", 2, 1E3)%>%
+  assign("Cell", 3, "Patch", 3, 1E3)%>%
+  assign("Cell", 0, "Patch", 4, 1E3/4)%>%
+  assign("Cell", 1, "Patch", 4, 1E3/4)%>%
+  assign("Cell", 2, "Patch", 4, 1E3/4)%>%
+  assign("Cell", 3, "Patch", 4, 1E3/4)
 
 ```
 
-```
+> Note that exclusion of cells by the fittest is not observed here in the shared resource environment because the death rate is set to 0. Reducing cell survival to below 1 would lead to exclusion of all cell lines except the fittest carrying no ARG nor plasmid. 
 
+<br>
+
+![msevol_basics_11_FitnessCost](https://github.com/user-attachments/assets/9f4f5337-f860-4811-8d5b-69ba6df516b7)
+
+<br>

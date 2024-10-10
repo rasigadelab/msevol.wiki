@@ -239,6 +239,80 @@ prm <- emptymodel() %>%
 <br>
 
 # 9. Plasmid limitation
+
+*msevol* introduces a limitation on the number of plasmids a cell can accumulate. This limitation applies to the number of plasmids with a given archetype, regardless of their specific content. For example, two plasmids with the same backbone but different resistance genes cannot coexist in a cell if the max_count for that backbone is set to 1. This functions similarly to an incompatibility group, though under the strong, unrealistic assumption that plasmids from the same incompatibility group share identical characteristics in terms of host range, loss rates, and conjugation rates.
+
+The ninth model aims to illustrate this limitation. It simulates the co-circulation of four different plasmids within a single cell line evolving in a single patch without selection:
+* Two plasmids with backbone 0 (i.e., the same archetype), one carrying an ARG and the other not.
+* Two plasmids with another backbone, backbone 1, one carrying the ARG and the other not.
+
+Backbone 0 is limited to one copy per cell, while backbone 1 is limited to two copies per cell. Initially, four types of cells, each containing one copy of one of the plasmids, are present in the patch. Note that plasmid loss is set to 0.
+
+
+
+```
+## Plasmid limitation : model configuration
+
+prm <- emptymodel() %>%
+  geneArchetype(0, susc = c(1.0, 1.0), fitness = 1)%>% gene(0, 0)%>%
+  plasmidArchetype(0, 0.0, 0.01, max_count = 1, 1.0) %>%
+  plasmid(0, 0) %>% plasmid(1,0)%>%
+  plasmidArchetype(1, 0.0, 0.01, max_count = 2, 1.0) %>%
+  plasmid(2, 1) %>% plasmid(3,1)%>%
+  chromosomeArchetype(0, fitness = 0.0, survival = 1.0) %>% chromosome(0, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>% cell(1,0) %>%
+  cell(2,0) %>%cell(3,0) %>%
+  patchArchetype(0, 1E6, c(0.0, 0.0)) %>% patch(0, 0) %>%
+  assign("Gene", 0, "Plasmid", 0) %>%
+  assign("Gene", 0, "Plasmid", 2) %>%
+  assign("Plasmid", 0, "Cell", 0, mult = 1) %>%
+  assign("Plasmid", 1, "Cell", 1, mult = 1) %>%
+  assign("Plasmid", 2, "Cell", 2, mult = 1) %>%
+  assign("Plasmid", 3, "Cell", 3, mult = 1) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Chromosome", 0, "Cell", 1) %>%
+  assign("Chromosome", 0, "Cell", 2) %>%
+  assign("Chromosome", 0, "Cell", 3) %>%
+  assign("Cell", 0, "Patch", 0, floor(1E6/4)) %>%
+  assign("Cell", 1, "Patch", 0, floor(1E6/4)) %>%
+  assign("Cell", 2, "Patch", 0, floor(1E6/4)) %>%
+  assign("Cell", 3, "Patch", 0, floor(1E6/4)) %>%
+  plasmidRange(0, 0)%>%
+  plasmidRange(1,0)
+
+```
+
+![msevol_basics_9_plasmidLimitation](https://github.com/user-attachments/assets/a4e1e87c-31e4-4c4a-85d6-6d5b04724cca)
+
+
+The following table represents the diversity of cells generated during a single run. Note that cells carrying both plasmid 0 and plasmid 1 are never observed, due to the limitation of their backbone to one copy per cell. Similarly, cells with more than two plasmids of backbone 1 (ie. plasmid 2 and plasmid 3) are also not observed. However, plasmids from different backbones can coexist in the same cell as long as their respective limits are respected.
+
+
+|Cell |first| last | CellArchetype |Chromosome_0 |Plasmid_0 |Plasmid_1 |Plasmid_2 |Plasmid_3 |CellPrototype|
+|-----|-----|------|---------------|-------------|----------|----------|----------|----------|-------------|
+|    0|     0|  638|             0 |           1 |        1 |        0 |        0 |        0 |            0|
+|    1|     0|  746|             0 |           1 |        0 |        1 |        0 |        0 |            1|
+|    2|     0|  504|             0 |           1 |        0 |        0 |        1 |        0 |            2|
+|    3|     0|  442|             0 |           1 |        0 |        0 |        0 |        1 |            3|
+|    4|     1|  809|             0 |           1 |        1 |        0 |        1 |        0 |            4|
+|    5|     1|  756|             0 |           1 |        1 |        0 |        0 |        1 |            5|
+|    6|     1|  747|             0 |           1 |        0 |        1 |        1 |        0 |            6|
+|    7|     1|  956|             0 |           1 |        0 |        1 |        0 |        1 |            7|
+|    8|     1| 1306|             0 |           1 |        0 |        0 |        2 |        0 |            8|
+|    9|     1| 1326|             0 |           1 |        0 |        0 |        1 |        1 |            9|
+|   10|     1| 1500|             0 |           1 |        1 |        0 |        2 |        0 |           10|
+|   11|     1| 1500|             0 |           1 |        1 |        0 |        1 |        1 |           11|
+|   12|     1| 1500|             0 |           1 |        0 |        1 |        2 |        0 |           12|
+|   13|     1| 1500|             0 |           1 |        0 |        1 |        1 |        1 |           13|
+|   14|     1| 1384|             0 |           1 |        0 |        0 |        0 |        2 |           14|
+|   15|     1| 1500|             0 |           1 |        1 |        0 |        0 |        2 |           15|
+|   16|     1| 1500|             0 |           1 |        0 |        1 |        0 |        2 |           16|
+
+
+
+
+<br>
+
 # 10. Patch-to-patch bacterial transmission
 
 

@@ -8,4 +8,4 @@
 * [Using *msevol* with R](https://github.com/rasigadelab/msevol/wiki/Using-msevol-with-R)
 
 # Examples
-* Basics
+* [Basic events](https://github.com/rasigadelab/msevol/wiki/Illustration-of-basic-events)

@@ -23,7 +23,7 @@ $`M =  \left( S, G, \{A_i\}_{i=1…n}, \{L_j\}_{j=1…J}, \{f_k\}_{k=1…K}, \{E
 where 
 * $S$ is the schema graph that specifies which agents (= vertices) and which relationships between them (= edges) can be included in any given configuration of the ecosystem, 
 * $`A = \{A_i\}_{i=1…n}`$ is a set of unique agents actually composing the current ecosystem; 
-* $`L= \{L_j\}_{j=1…J}`$ is a set of labels (also called **archetypes** in the sequel) representing both the type and the intrinsic properties of agents $`A_i$` that contain it; 
+* $`L= \{L_j\}_{j=1…J}`$ is a set of labels (also called **archetypes** in the sequel) representing both the type and the intrinsic properties of agents $`A_i`$ that contain it; 
 * $`G`$ is a Minimal Directed Acyclic graph (MDAG) representing the hierarchical architecture between agents/labels,  
 * $`F_{prop}  = \{f_k\}_{k=1…K}`$ is a set of propagation functions indicating how properties, i.e. attributes attached to vertices (= agents or labels) propagate from containees to containers; and 〖
 * $`E= \{E_p\}_{p=1…P}`$  is a set of stochastic evolution events specifying the behavior and dynamics of the biological entities during a simulation. Stochastic event are implemented as graph rewriting rules that modify nodes and edges multiplicities while avoiding redundancy of agents. Their probability of occurrence is directly controlled by the agent's properties. 

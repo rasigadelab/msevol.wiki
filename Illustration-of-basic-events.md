@@ -157,10 +157,11 @@ prm <- emptymodel() %>%
 
 <br>
 
-![msevol_basics_6_conjugation](https://github.com/user-attachments/assets/43d340df-77e6-4b87-ae31-1bbb3d9dafca)
-
+![msevol_basics_6_conjugation](https://github.com/user-attachments/assets/84d8b135-bed0-470f-b601-b91627aef5f2)
 
 <br>
+
+
 
 # 7. Within-patch plasmid transfer
 
@@ -192,9 +193,11 @@ prm <- emptymodel() %>%
   plasmidRange(0, 0)
 
 ```
+<br>
 
+![msevol_basics_7_withinTransfer](https://github.com/user-attachments/assets/4dec87cb-4f61-4e8d-8b9e-9f224a2761b3)
 
-
+<br>
 
 
 

@@ -47,7 +47,7 @@ prm <- emptymodel() %>%
   cellArchetype(0) %>% cell(0, 0) %>%
   patchArchetype(0, capacity = 1E9, c(0.0, 0.0)) %>% patch(0, 0) %>%
   assign("Chromosome", 0, "Cell", 0) %>%
-  assign("Cell", 0, "Patch", 0, mult = 10)
+  assign("Cell", 0, "Patch", 0, mult = 1E9)
 
 ```
 
@@ -56,6 +56,30 @@ prm <- emptymodel() %>%
 
 
 # 3. Antibiotic-killing
+
+The third model illustrates the combined effect of natural cell death, occuring independently of the selective pressure imposed by the patch, and antibiotic killing induced by the selective pressure. It corresponds to the same model as the model 2, with an additional pressure in the patch. 
+
+
+```
+## Total cell death : model configuration
+
+prm <- emptymodel() %>%
+  chromosomeArchetype(0, fitness = 0, survival = 0.95) %>%
+  chromosome(0, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>%
+  patchArchetype(0, capacity = 1E9, selective_pressure = c(0.1, 0.0)) %>% patch(0, 0) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Cell", 0, "Patch", 0, mult =1E9)
+
+```
+
+> Note that the cell line now disappears more rapidly, i.e. in ~150 time steps compared to ~400 time steps without pressure, due to the additional antibiotic killing rate.
+
+![msevol_basics_3_killing](https://github.com/user-attachments/assets/26a7f0da-72a2-4a56-b903-807e60265c61)
+
+
+<br>
+
 # 4. Cell resistance to antibiotics
 # 5. Random plasmid loss
 # 6. Plasmid transfer

@@ -9,7 +9,7 @@ The script [msevol_basics.R](https://github.com/rasigadelab/msevol/blob/master/e
 7. **Within-patch plasmid transfer** ([here](#7-Within-patch-plasmid-transfer)): Same scenario as model 6, with an additional abiotic patch containing only the plasmid-free cell line, illustrating that plasmid transfer requires cell-to-cell contact within the same patch
 8. **Plasmid range** ([here](#8-Plasmid-range)): Same scenario as model 6, with two additional cell lines from different species (i.e. carrying different chromosomes). One of this new strain can accept the plasmid, whereas the other cannot. 
 9. **Plasmid limitation** ([here](#9-Plasmid-limitation)): Dynamics of four non-growing cells lines from the same species (i.e. same chromosome), each carrying a different plasmid. The plasmids are divided into two groups (i.e. backbones), with one representative from each group carrying a resistance gene. This scenario illustrate how plasmids can co-exist depending on their backbone and the 'max_count' parameter.
-10. **Patch-to-patch bacterial transmission** ([here](#10-Patch-to-patch-bacterial-transmission)):Symmetric diffusion of a non-growing cell between two connected, abiotic patches
+10. **Patch-to-patch bacterial transmission** ([here](#10-Patch-to-patch-bacterial-transmission)): Symmetric diffusion of a non-growing cell between two connected, abiotic patches
 11. **Fitness costs induced by resistance gene and plasmids** ([here](#11-Fitness-costs-induced-by-resistance-gene-and-plasmids)): The growth dynamics involve four cell lines: one carrying a wild-type (WT) chromosome with no plasmid, one with a WT chromosome and a gene-free plasmid, one with a WT chromosome and a resistant plasmid, and one with a resistant chromosome. The cell lines evolve in their own abiotic patches and share resources in an additional shared patch. This scenario illustrates the transitive modulation of growth induced by gene and/or plasmid costs
 
 
@@ -313,7 +313,33 @@ The following table represents the diversity of cells generated during a single 
 
 <br>
 
+
 # 10. Patch-to-patch bacterial transmission
+
+The tenth model illustrates the patch-to-patch bacterial migration of one single cell initially occupying one single patch. Cell can migrate between two connected patch with symmetrical diffusion. 
+
+> Note that the diffusion probability is set per cell per time step. If needed, it must be adjusted to the carrying capacity of the donor patch.
+
+
+```
+## Patch-to-patch bacterial migration : model configuration
+
+prm <- emptymodel() %>%
+  chromosomeArchetype(0, fitness = 0.0, survival = 1.0) %>% chromosome(0, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>%
+  patchArchetype(0, 1E9, c(0.0, 0.0)) %>% patch(0, 0) %>% patch(1, 0) %>%
+  diffusion(0, 1, diffusion = 0.005, symmetric = TRUE ) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Cell", 0, "Patch", 0, 1E9)
+
+```
+
+<br>
+
+![msevol_basics_10_cellDiffusion](https://github.com/user-attachments/assets/19d2dc04-208e-4792-aee7-91033f1e83e5)
+
+<br>
+
 
 
 # 11. Fitness costs induced by resistance gene and plasmids

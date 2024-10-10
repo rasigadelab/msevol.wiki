@@ -3,7 +3,7 @@ In *msevol*, antibiotic stress is not defined by a specific antibiotic concentra
 
 # Time-kill assays
 
-Corresponding codes can be found in the script [msevol_time_kill_assay.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_resistance/msevol_time_kill_assay.R).
+Corresponding code can be found in the script [msevol_time_kill_assay.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_resistance/msevol_time_kill_assay.R).
 
 
 ## Time-kill curve of bacteria fully sensitive to stress
@@ -32,3 +32,19 @@ The impact of antibiotic stress can be modulated by a 'susceptibility' parameter
 
 
 
+
+# Simulations of Minimum Inhibitory Stress/Concentration Experiment 
+
+Corresponding code can be found in the script [msevol_mic_assay.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_resistance/msevol_mic_assay.R)
+
+Another common way to evaluate the resistance of a bacterial strain is the microtiter minimum inhibitory concentration (MIC) test. In this example, we use msesevol to simulate a 96 well plate (8 rows, 12 columns), in which :
+* the first column serves as a control, with no antibiotic present (patch pressure = 0.0);
+* the second column is initialized with a stress set to 1.0,
+* in each successive column (from 3 to 12), the antibiotic concentration is halved relative to the previous column. 
+
+Each row evaluates the minimum inhibitory stress of one strain containing a chromosomal resistant gene, whose susceptibility is halved relative to the previous row. The simulation is conducted for a fixed number of time steps
+
+<u> Figure : effect of sensitivity on the MIS using microtiter MIC-like simulation <\u>
+> Note that the Minimum Inhibitory Stress (MIS) is increased by a factor of 2 each time the sensitivity decreases by a factor of 2.
+
+![msevol_resistance_MIS](https://github.com/user-attachments/assets/3ad60a16-1ef4-4104-9686-bded64553e3a)

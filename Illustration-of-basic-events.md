@@ -202,6 +202,42 @@ prm <- emptymodel() %>%
 
 
 # 8. Plasmid range
+
+The eighth scenario aims to illustrate the notion of plasmid range. The initial configuration is similar to the sixth model (i.e. one cell line carrying or not a plasmid, evolving into one single patch), but it includes two additional cell lines from different species (i.e. carrying different chromosomes). One of this new strain can accept the plasmid, whereas the other cannot. Both new cells lines are initially plasmid-free. Max number of plasmid per cell is limited to 1.
+
+```
+## Plasmid host range for conjugation : model configuration
+
+prm <- emptymodel() %>%
+  plasmidArchetype(0, 0.0, transfer = 0.01, max_count = 1, 1.0) %>%
+  plasmid(0, 0) %>%
+  chromosomeArchetype(0, fitness = 0.0, survival = 1.0) %>% chromosome(0, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>% cell(1,0) %>%
+  chromosomeArchetype(1, fitness = 0.0, survival = 1.0) %>% chromosome(1, 1) %>%
+  cellArchetype(1) %>% cell(2, 1) %>%
+  chromosomeArchetype(2, fitness = 0.0, survival = 1.0) %>% chromosome(2, 2) %>%
+  cellArchetype(2) %>% cell(3, 2) %>%
+  patchArchetype(0, 1E6, c(0.0, 0.0)) %>% patch(0, 0) %>%
+  assign("Plasmid", 0, "Cell", 0, mult = 1) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Chromosome", 0, "Cell", 1) %>%
+  assign("Chromosome", 1, "Cell", 2) %>%
+  assign("Chromosome", 2, "Cell", 3) %>%
+  assign("Cell", 0, "Patch", 0, floor(1E6/4)) %>%
+  assign("Cell", 1, "Patch", 0, floor(1E6/4)) %>%
+  assign("Cell", 2, "Patch", 0, floor(1E6/5)) %>%
+  assign("Cell", 3, "Patch", 0, floor(1E6/5)) %>%
+  plasmidRange(0, 0)%>%
+  plasmidRange(0, 1)
+
+```
+
+<br>
+
+![msevol_basics_8_plasmidRange](https://github.com/user-attachments/assets/666dbd19-d3f6-4ddc-b7ca-d0c580147941)
+
+<br>
+
 # 9. Plasmid limitation
 # 10. Patch-to-patch bacterial transmission
 

@@ -67,7 +67,7 @@ prm <- emptymodel() %>%
   chromosomeArchetype(0, fitness = 0, survival = 0.95) %>%
   chromosome(0, 0) %>%
   cellArchetype(0) %>% cell(0, 0) %>%
-  patchArchetype(0, capacity = 1E9, selective_pressure = c(0.1, 0.0)) %>% patch(0, 0) %>%
+  patchArchetype(0, capacity = 1E9, pressure = c(0.1, 0.0)) %>% patch(0, 0) %>%
   assign("Chromosome", 0, "Cell", 0) %>%
   assign("Cell", 0, "Patch", 0, mult =1E9)
 
@@ -80,7 +80,34 @@ prm <- emptymodel() %>%
 
 <br>
 
+
 # 4. Cell resistance to antibiotics
+
+The fourth model illustrates how the resistance carried by a gene modulates the antibiotic killing. It extends the third model, initially containing only one sensitive strain, by adding in the same selective patch a resistant cell line carrying a chromosomal resistant gene.
+
+```
+## Resistance to antibiotic killing : model configuration
+
+prm <- emptymodel() %>%
+  geneArchetype(0, susc = c(0.1, 1.0), 1.0) %>% gene(0, 0) %>%
+  chromosomeArchetype(0, fitness = 0, survival = 0.95) %>%
+  chromosome(0, 0) %>%chromosome(1, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>% cell(1,0)%>%
+  patchArchetype(0, capacity = 1E9, pressure = c(0.1, 1.0)) %>% patch(0, 0) %>%
+  assign("Gene", 0, "Chromosome", 0) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Chromosome", 1, "Cell", 1) %>%
+  assign("Cell", 0, "Patch", 0, mult = 5E8)%>%
+  assign("Cell", 1, "Patch", 0, mult = 5E8)
+
+```
+
+> Note in the initial graph configuration that both chromosomes (respectively both cell lines) point to the same archetype, and thus share the same basal properties. The only difference is the addition of an ARG on one chromosome, due, for instance, to a mutation or horizontal gene acquisition. Note also that while the survival time of the resistant cell line is prolonged compared to the sensitive strain, it still remains shorter than the survival time without antibiotics (~300 time steps) due to incomplete resistance.
+
+![msevol_basics_4_resistance](https://github.com/user-attachments/assets/ee9d2626-c603-469d-b20f-90c80d582a25)
+
+
+
 # 5. Random plasmid loss
 # 6. Plasmid transfer
 # 7. Within-patch plasmid transfer

@@ -131,8 +131,37 @@ prm <- emptymodel() %>%
 ![msevol_basics_5_plasmidLoss](https://github.com/user-attachments/assets/e9783e94-c440-4ae4-ad7d-3e740eeba3b0)
 
 
-
 # 6. Plasmid transfer
+
+The sixth model illustrates the dynamics of plasmid conjugation. It simulates the time evolution of a cell line fully occupying a patch, where approximately 1% of the cells also contain one copy of a plasmid. Cells can accept until 5 copies of the plasmid.
+
+```
+## Plasmid transfer : model configuration
+
+prm <- emptymodel() %>%
+  plasmidArchetype(0, loss = 0.0, transfer = 0.01, max_count = 5, 1.0) %>%
+  plasmid(0, 0) %>%
+  chromosomeArchetype(0, fitness = 0.0, survival = 1.0) %>% chromosome(0, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>% cell(1,0) %>%
+  patchArchetype(0, 1E9, c(0.0, 0.0)) %>% patch(0, 0) %>%
+  assign("Plasmid", 0, "Cell", 1, mult = 1) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Chromosome", 0, "Cell", 1) %>%
+  assign("Cell", 1, "Patch", 0, 1E7) %>%
+  assign("Cell", 0, "Patch", 0, 1E9 - 1E7) %>%
+  plasmidRange(0, 0)
+
+```
+
+> Note that the frequency of transfer depends on the cell density in the patch (using the carrying capacity as a volume). Reducing the initial proportion of donnor and/or recipient cells may strongly affect the rate of transfer. 
+
+<br>
+
+![msevol_basics_6_conjugation](https://github.com/user-attachments/assets/43d340df-77e6-4b87-ae31-1bbb3d9dafca)
+
+
+<br>
+
 # 7. Within-patch plasmid transfer
 # 8. Plasmid range
 # 9. Plasmid limitation

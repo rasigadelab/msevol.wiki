@@ -1,7 +1,7 @@
 The script [msevol_basics.R](https://github.com/rasigadelab/msevol/blob/master/examples/example_basics/msevol_basics.R)  provided with the source codes of the simulator contains 11 basic models illustrating the behavior of each individual, independent events. Users seeking to familiarize themselves with simple model configurations can refer to the following models included the R script: 
 
 1. **Basic birth** ([here](#1-Basic-birth)): Logistic growth of 1 isogenic cell line (no natural death) in a single abiotic patch.
-2. **Natural cell death** ([here](#2-Natural-cell-death): Dynamics of 1 isogenic, non-growing cell line in a single abiotic patch.
+2. **Natural cell death** ([here](#2-Natural-cell-death)): Dynamics of 1 isogenic, non-growing cell line in a single abiotic patch.
 3. **Antibiotic-killing** ([here](#3-Antibiotic-killing)): Dynamics of 1 isogenic, non-growing, sensitive cell line in a single patch under one selective pressure 
 4. **Cell resistance to antibiotics** ([here](#4-Cell-resistance-to-antibiotics)): Dynamics of 2 non-growing cell lines (sensitive or resistant) in a single patch under selective pressure. Both cell lines share the same chromosome, except an additional resistance gene carried by the resistant line only
 5. **Random plasmid loss** ([here](#5-Random-plasmid-loss)): Dynamics of a non-growing cell line initially carrying 5 copies of the same plasmid. This scenario illustrates the gradual loss of plasmids (with a maximum of one plasmid lost per cell per step) and the resulting cellular diversification, in a single, abiotic patch.
@@ -30,13 +30,31 @@ prm <- emptymodel() %>%
 
 ```
 
-
-
-
-
+![msevol_basic_growth](https://github.com/user-attachments/assets/a1f0d5b9-2586-4c1f-ad5c-a0685ebfbf18)
 
 
 # 2. Natural cell death
+
+The second model simulates the natural death of one bacterial strain in a single ecological patch without selective pressure.
+
+
+```
+## Natural cell death : model configuration
+
+prm <- emptymodel() %>%
+  chromosomeArchetype(0, fitness = 0, survival = 0.95) %>%
+  chromosome(0, 0) %>%
+  cellArchetype(0) %>% cell(0, 0) %>%
+  patchArchetype(0, capacity = 1E9, c(0.0, 0.0)) %>% patch(0, 0) %>%
+  assign("Chromosome", 0, "Cell", 0) %>%
+  assign("Cell", 0, "Patch", 0, mult = 10)
+
+```
+
+![msevol_basics_2_death](https://github.com/user-attachments/assets/4079dbec-c320-4e9e-a262-1e397ae21ecf)
+
+
+
 # 3. Antibiotic-killing
 # 4. Cell resistance to antibiotics
 # 5. Random plasmid loss

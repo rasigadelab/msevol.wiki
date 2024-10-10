@@ -13,6 +13,11 @@ Consequently, a biological element can formally viewed as the following tuple : 
 * $`e^{(i)}`$  is a set of inclusion edges $`\left( id^{(i)} \right) \xrightarrow{m_{i,j}} \left( id^{(j)} \right) `$  indicating that the element i contains $`m_{i,j}`$ elements j  
 * $`f_{prop}`$  is a 'propagation' function indicating how the intrinsic properties of the element are modulated by the properties of its content.
   
+<br>
+
+![msevol_agents](https://github.com/user-attachments/assets/222534c8-17bf-48e8-94d5-8a4ef0cb10ef)
+
+<br>
 
 # Representation of ecosystems
 

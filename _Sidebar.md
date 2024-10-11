@@ -10,3 +10,4 @@
 # Examples
 * [Basic events](https://github.com/rasigadelab/msevol/wiki/Illustration-of-basic-events)
 * [Stress & resistance](https://github.com/rasigadelab/msevol/wiki/Selective-pressure,-antibiotic%E2%80%90killing-and-resistance)
+* [Plasmids](https://github.com/rasigadelab/msevol/wiki/Plasmids-in-msevol)

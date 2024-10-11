@@ -4,8 +4,17 @@ This scenario aims to illustrate the persistence of a conjugative plasmid in a p
 
 Briefly, we simulated a cell line encoding a costly plasmid evolving in a patch without selective pressure. Several simulations were performed for various plasmid relative fitness (i.e. costs) and transfer rates. As stated in Loptakin et al, it can observed that plasmid can persist in *msevol* simulations as soon as its transfer probability is high enough (Figure below). Observed *msevol* critical transfers were on the same magnitude of those predicted in [[1](#Lopatkin2017)]. 
 
+<br>
 
-FIGURE
+<u> Figure: Plasmid persistence according to transfer probability (fitness = 0.90) </u>
+
+> Cells carrying a costly, conjugative plasmid [Blue, solid line] can persist in abiotic patch as soon its transfer probability is sufficient enough (here, ~0.008 per time step per efficient contact for a fitness cost of 10% and a loss probability of 1E-3 per time step). Similar results of simulation for higher fitness costs are available in the "Plasmid" example [folder](https://github.com/rasigadelab/msevol/tree/master/examples/example_plasmids).
+
+<br>
+
+![msevol_plasmid_abiotic_fitness0 9](https://github.com/user-attachments/assets/25675bd2-48ac-4a87-85d5-943e5117c7c4)
+
+<br> 
 
 <u> Table: Critical transfer probability observed for plasmid persistence according to their relative fitness (i.e. cost)</u>
 
@@ -19,7 +28,7 @@ Relative fitness = 0.9 | 0.006 | ~0.009
 Relative   fitness = 0.8 | 0.012 | ~0.017
 Relative fitness = 0.7 | 0.020 | ~0.026
 
-
+<br> 
 
 ***
 

@@ -29,7 +29,7 @@ The core of the *msevol* simulator is programmed in C++. It includes:
 
 * an applicative module (the `msmodel` part of the source code) implementing the antimicrobial resistance ecosystem described [here](https://github.com/rasigadelab/msevol/wiki/Current-Biological-Model).
 
-* a command-line interface (the executable msevolcli.exe, `msevolcli` part of the project), actually running a simulation with any admissible initial configuration (stored as a set .csv files, see format [here]) without requiring any C++ programming.
+* a command-line interface (the executable msevolcli.exe, `msevolcli` part of the project), actually running a simulation with any admissible initial configuration (stored as a set .csv files, see format [here](https://github.com/rasigadelab/msevol/wiki/Using-msevol-without-R#input-format)) without requiring any C++ programming.
 
 In addition to the core C++ simulator, the *msevol* software also includes Rmsevol, a companion R package developed to enhance usability. Rmsevol facilitate model input/output formatting, handle the execution of the .exe file, and provide tools for data visualization and analysis.
 

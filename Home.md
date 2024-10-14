@@ -23,7 +23,25 @@ By using MDAG, msevol seeks to balance between computational efficiency offered 
 
 ## Project overview
 
+The core of the *msevol* simulator is programmed in C++. It includes: 
 
+*  a theoretical module (referred to as `hgraph` and `msgraph` in the source code) that manages basic operations on MDAG, applicable to all ecosystems regardless of the biological agents or events. This module is based on C++ template metaprogramming <sup>[8](#Vandevoorde2018)</sup>, making it fully independent of the biological model and allowing advanced users to easily implement new models without the need to reprogram all the MDAG manipulation environment. 
+
+* an applicative module (the `msmodel` part of the source code) implementing the antimicrobial resistance ecosystem described [here](https://github.com/rasigadelab/msevol/wiki/Current-Biological-Model).
+
+* a command-line interface (the executable msevolcli.exe, `msevolcli` part of the project), actually running a simulation with any admissible initial configuration (stored as a set .csv files, see format [here]) without requiring any C++ programming.
+
+In addition to the core C++ simulator, the *msevol* software also includes Rmsevol, a companion R package developed to enhance usability. Rmsevol facilitate model input/output formatting, handle the execution of the .exe file, and provide tools for data visualization and analysis.
+
+
+
+
+
+
+
+
+
+***
 
 ## References
 
@@ -41,4 +59,5 @@ By using MDAG, msevol seeks to balance between computational efficiency offered 
 
 <a name="Bousquet2015"></a>[7] Bousquet-Mélou M. *et al.*, *XML Compression via Directed Acyclic Graphs*, Theory Comput. Syst., vol. 57, no 4 (2015) doi: [10.1007/s00224-014-9544-x](https://doi.org/10.1007/s00224-014-9544-x)
 
+<a name="Vandevoorde2018"></a>[8] Vandevoorde D. *et al.*, *C templates: the complete guide.* Second edition. Boston Columbus Indianapolis New York San Francisco Amsterdam Cape Town Dubai London Madrid Milan Munich Paris Montreal Toronto Delhi Mexico City Sao Paulo Sydney Hong Kong Seoul Singapore Taipei Tokyo: Addison-Wesley; 2018. 788 p.
 

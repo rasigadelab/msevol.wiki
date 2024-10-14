@@ -40,7 +40,7 @@ Relative fitness = 0.7 | 0.020 | ~0.026
 <br> 
 
 
-# Minimal Selective Pressure for the maintenance of non-parasitic, costly resistant plasmid persistence
+# Minimal Selective Pressure for the maintenance of non-parasitic, costly resistant plasmid
 
  
 

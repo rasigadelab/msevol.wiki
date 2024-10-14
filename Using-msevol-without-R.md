@@ -6,8 +6,14 @@ The C++ simulator reads a set of .csv files containing the initial configuration
 
 <br>
 
-<u> Table: Format of ‘Archetype’ data tables </u>
-> Tables of archetypes (i.e. labels) stores the intrinsic properties of all the unique containers.
+<details>
+  <summary>  Format of 'Archetype' data tables </summary>
+
+<br>
+
+_Tables of archetypes (i.e. labels) stores the intrinsic properties of all the unique containers._
+
+<br>
  
 |Name	|# Column	|Column’s name and types|
 |-------|---------------|-----------------------|
@@ -17,10 +23,59 @@ The C++ simulator reads a set of .csv files containing the initial configuration
 |Vertex_CellArchetype	|1	|id [positive integer]
 |Vertex_PatchArchetype	|4	|id [positive integer]  <br> capacity [0<numeric]  <br> pressure.0 [0 ≤numeric ≤ 1]  <br> pressure.1 [0 ≤numeric ≤ 1]|   
 
+</details>
+
+<details>
+  <summary>  Format of actual 'Agent' data tables </summary>
 
 <br>
 
+_Agent tables only store identifiers, as the current properties are not user-configurable. These properties depend on the agent's archetype and content and are automatically updated by the simulator during a simulation. It is important to note that the identifiers in each table must be unique (typed IDs)._
 
+<br> 
+ 
+|Name	|# Column	|Column’s name and types|
+|-------|---------------|-----------------------|
+|Vertex_Gene	|1	|id [positive integer] |
+|Vertex_Chromosome	|1	|id [positive integer]| 
+|Vertex_Plasmid	|1	|id [positive integer]| 
+|Vertex_Cell	|1	|id [positive integer]|
+|Vertex_Patch	|1	|id [positive integer]| 
+
+</details>
+
+
+<details>
+  <summary>  Format of 'Edge' data tables </summary>
+
+<br>
+
+_Admissible inclusion edges tables are all named “Edge_**containee**_**container**_Mutliplicity”, where  **containee** and **container** refer to one of possible agent (e.g. Gene, Plasmid, Chromosome, Cell or Patch) or labels (e.g. GeneArchetype, PlasmidArchetype, ChromosomeArchetype, CellArchetype or PatchArchetype). Each table contains three columns identically named ‘source’, ‘target’ and ‘multiplicity’. The ’source’ (resp. ‘target’) points to an identifier in the "Vertex_ containee“ (resp. "Vertex_ containee") table, and `multiplicity` stores the number of containees. Other admissible edges includes patch-to-patch diffusion edges (`Edge_Patch_Patch_Diffusion`) and plasmid host range edges (`Edge_PlasmidArchetype_ChromosomeArchetype_PlasmidRange`). These tables follow the same format as the inclusion edges, with columns for `source`, `target`, and, when applicable, `attribute`. The source and target reference identifiers from the relevant vertex tables, as indicated by the edge table name._
+
+<br> 
+ 
+|Name	 | Source |table	|Target |table	|Attribute |
+|--------|--------|-------------|-------|-------|----------|
+|Edge_GeneArchetype_Gene_Multiplicity |	GeneArchetype  |	Gene	|multiplicity |
+|Edge_CellArchetype_Cell_Multiplicity |	CellArchetype	|Cell	| multiplicity|
+|Edge_PlasmidArchetype_Plasmid_Multiplicity |	PlasmidArchetype |	Plasmid	multiplicity |
+|Edge_ChromosomeArchetype_Chromosome_Multiplicity	|ChromosomeArchetype	|Chromosome	|multiplicity |
+|Edge_PatchArchetype_Patch_Multiplicity	|PatchArchetype	|Patch	|multiplicity |
+|Edge_Gene_Plasmid_Multiplicity	|Gene	|Plasmid	| multiplicity |
+|Edge_Gene_Chromosome_Multiplicity	|Gene	|Chromosome	|multiplicity |
+|Edge_Plasmid_Cell_Multiplicity	|Plasmid	|Cell	|multiplicity |
+|Edge_Chromosome_Cell_Multiplicity |Chromosome	|Cell	|multiplicity |
+|Edge_Cell_Patch_Multiplicity	| Cell	|Patch	|multiplicity |
+|Edge_Patch_Patch_Diffusion	|Patch	|Patch	|diffusion |
+|Edge_PlasmidArchetype_ChromosomeArchetype_PlasmidRange	PlasmidArchetype	|ChromosomeArchetype	| - | 
+
+</details>
+
+
+
+
+
+<br>
 
 ## Command to run the simulation
 

@@ -70,7 +70,6 @@ $` \begin{cases}
 ***
 <a name="Stewart1977"></a>[1] . Stewart, F. M., and Levin, B. R. "The population biology of bacterial plasmids: a PRIORI conditions for the existence of conjugationally transmitted factors." Genetics 87 (1977). doi:[10.1093/genetics/87.2.209](https://doi.org/10.1093/genetics/87.2.209)
 
-doi: [10.1038/s41467-017-01532-1](https://doi.org/10.1038/s41467-017-01532-1)
 
 <a name="Simonson1990"></a>[2] Simonsen, L., Gordon, D. M., Stewart, F. M., and Levin, B. R. "Estimating the rate of plasmid transfer: an end-point method." Microbiology 136, (1990). doi: [10.1099/00221287-136-11-2319](https://doi.org/10.1099/00221287-136-11-2319)
 

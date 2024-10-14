@@ -1,6 +1,15 @@
+The central objective of msevol is to develop a computationally efficient simulator capable of capturing the multi-scale dynamics of antimicrobial resistance. During its development, the events implemented at each scale are intentionally focused on the essentials and will be further refined in more detail depending on specific case studies. With regards to plasmids, their dynamics is focused on essential four features extensively studied in early models <sup>[1](#Stewart1977), [2](#Simonson1990), [3](#Lopatkin2017) </sup>, namely:
+* the plasmid-associated fitness cost, that decreases the bacterial growth and consequently affect its competitivity,
+* the imperfect plasmid repartition during cell division (random segregation), leading to plasmid loss and the emergence of plasmid-free cells
+* the plasmid ability for conjugative transfer mobility into plasmid-free cells 
+* the carriage resistance genes, i.e. a benefit trait conferring to carriers some advantages in selective environment.
+
+The following examples aim to illustrate the basics of plasmid dynamics for users unfamiliar with the subject, as well as to demonstrate the compatibility of the msevol simulated  plasmid dynamics with well-known models based on more classical  ordinary differential equations (ODE) frameworks. Briefly, the first example illustrates the persistence of costly plasmids in antibiotic-free environments, i.e. in the absence of beneficial traits, as soon as its transfer rate is sufficient enough (~parasitism).  The second example illustrates the persistence of beneficial plasmid, as soon as the selective pressure becomes sufficient for the plasmid to compensate its growth disadvantage by its enhanced survival under pressure.   
+
+
 # Persistence of costly plasmids in abiotic environment
 
-This scenario aims to illustrate the persistence of a conjugative plasmid in a patch without selective pressure, as a function of its features in terms of fitness cost, random segregation rate and conjugative transfer rate. This model is similar to the model of Lopatkin et al. (2017) <sup>[1](#Lopatkin2017)</sup> which demonstrated that costly plasmids can persist in the environment as soon as it transfer rate is above a critical threshold roughly approximated by $`\alpha (loss + D)-D`$  where  $`\alpha`$ is the ratio between the growth rate of plasmid-free cells and the growth rate of plasmid-bearing cells, $`loss`$ is the random segregation rate of the plasmid and $`D`$ is the natural death rate of both plasmid-bearing and plasmid-free cells.
+This scenario aims to illustrate the persistence of a conjugative plasmid in a patch without selective pressure, as a function of its features in terms of fitness cost, random segregation rate and conjugative transfer rate. This model is similar to the model of Lopatkin et al. (2017) <sup>[3](#Lopatkin2017)</sup> which demonstrated that costly plasmids can persist in the environment as soon as it transfer rate is above a critical threshold roughly approximated by $`\alpha (loss + D)-D`$  where  $`\alpha`$ is the ratio between the growth rate of plasmid-free cells and the growth rate of plasmid-bearing cells, $`loss`$ is the random segregation rate of the plasmid and $`D`$ is the natural death rate of both plasmid-bearing and plasmid-free cells.
 
 Briefly, we simulated a cell line encoding a costly plasmid evolving in a patch without selective pressure. Several simulations were performed for various plasmid relative fitness (i.e. costs) and transfer rates. As stated in Loptakin et al, it can observed that plasmid can persist in *msevol* simulations as soon as its transfer probability is high enough (Figure below). Observed *msevol* critical transfers were on the same magnitude of those predicted in [[1](#Lopatkin2017)]. 
 
@@ -30,6 +39,19 @@ Relative fitness = 0.7 | 0.020 | ~0.026
 
 <br> 
 
-***
 
-<a name="Lopatkin2017"></a>[1] Lopatkin, A.J., Meredith, H.R., Srimani, J.K. et al. "Persistence and reversal of plasmid-mediated antibiotic resistance." Nat Commun 8, 1689 (2017). doi: [10.1038/s41467-017-01532-1](https://doi.org/10.1038/s41467-017-01532-1)
+# Minimal Selective Pressure for the maintenance of non-parasitic, costly resistant plasmid persistence
+
+ 
+
+
+
+***
+<a name="Stewart1977"></a>[1] . Stewart, F. M., and Levin, B. R. "The population biology of bacterial plasmids: a PRIORI conditions for the existence of conjugationally transmitted factors." Genetics 87 (1977). doi:[10.1093/genetics/87.2.209](https://doi.org/10.1093/genetics/87.2.209)
+
+doi: [10.1038/s41467-017-01532-1](https://doi.org/10.1038/s41467-017-01532-1)
+
+<a name="Simonson1990"></a>[2] Simonsen, L., Gordon, D. M., Stewart, F. M., and Levin, B. R. "Estimating the rate of plasmid transfer: an end-point method." Microbiology 136, (1990). doi: [10.1099/00221287-136-11-2319](https://doi.org/10.1099/00221287-136-11-2319)
+
+
+<a name="Lopatkin2017"></a>[3] Lopatkin, A.J., Meredith, H.R., Srimani, J.K. et al. "Persistence and reversal of plasmid-mediated antibiotic resistance." Nat Commun 8, 1689 (2017). doi: [10.1038/s41467-017-01532-1](https://doi.org/10.1038/s41467-017-01532-1)

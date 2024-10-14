@@ -11,7 +11,7 @@ The following examples aim to illustrate the basics of plasmid dynamics for user
 
 This scenario aims to illustrate the persistence of a conjugative plasmid in a patch without selective pressure, as a function of its features in terms of fitness cost, random segregation rate and conjugative transfer rate. This model is similar to the model of Lopatkin et al. (2017) <sup>[3](#Lopatkin2017)</sup> which demonstrated that costly plasmids can persist in the environment as soon as it transfer rate is above a critical threshold roughly approximated by $`\alpha (loss + D)-D`$  where  $`\alpha`$ is the ratio between the growth rate of plasmid-free cells and the growth rate of plasmid-bearing cells, $`loss`$ is the random segregation rate of the plasmid and $`D`$ is the natural death rate of both plasmid-bearing and plasmid-free cells.
 
-Briefly, we simulated a cell line encoding a costly plasmid evolving in a patch without selective pressure. Several simulations were performed for various plasmid relative fitness (i.e. costs) and transfer rates. As stated in Loptakin et al, it can observed that plasmid can persist in *msevol* simulations as soon as its transfer probability is high enough (Figure below). Observed *msevol* critical transfers were on the same magnitude of those predicted in [[1](#Lopatkin2017)]. 
+Briefly, we simulated a cell line encoding a costly plasmid evolving in a patch without selective pressure. Several simulations were performed for various plasmid relative fitness (i.e. costs) and transfer rates. As stated in Loptakin et al, it can observed that plasmid can persist in *msevol* simulations as soon as its transfer probability is high enough (Figure below). Observed *msevol* critical transfers were on the same magnitude of those predicted in [[3](#Lopatkin2017)]. 
 
 <br>
 
@@ -42,7 +42,23 @@ Relative fitness = 0.7 | 0.020 | ~0.026
 
 # Minimal Selective Pressure for the maintenance of non-parasitic, costly resistant plasmid
 
+We aim to determine the minimal selective stress allowing the persistence of a costly plasmid, as a function of its features in term of fitness cost, resistance, loss and transfer probabilities. Such a threshold can be easily determined analytically for a non-mobile plasmid (i.e. transfer = 0) using a simple ODE model (see Figure below). In *msevol*  
  
+<u> Figure : Fate of a single plasmid according to theoretical stress threshold values
+
+> Formulas for MPS and MIC were determined using the following ODE system modeling the dynamics of one plasmid in on single lineage : 
+
+$` \begin{cases}
+    \frac{dB_{p}}{dt} = \alpha (1-c) (1-\frac{B_{p} + B}{K})B_{p} - \left( \mu_0 +(1-R)\mu_{kill}  + \lambda_{loss} \right) B_{p} \\
+    \frac{dB}{dt} = \alpha (1-\frac{ B_{p} + B}{K})B - \left(\mu_0 + \mu_{kill} \right)+ B + \lambda_{loss}B_{p}
+\end{cases}`$
+
+> where $`K`$ is the carrying capacity of the environment, $`B_p`$ and $`B`$ are respectively the number of plasmid-bearing and plasmid-free bacterial cells in the environment,  $`\alpha`$ and $`\mu_{kill}`$ are the basal growth and death rates of the cells,  $`\mu_{kill}`$ is the death rate induced by antibiotic, $`c`$ is the growth penalization induced by the plasmid,  $`R`$ its resistance and $`\lambda_{loss}`$ its constant segregation rate.  $`c`$ 
+> The stability of the equilibrium point corresponding to plasmid persistence was assessed by analyzing the eigenvalue of the Jacobian matrix at this point, and thresholds were obtained as values rendering this equilibrium unstable.
+
+ 
+![msevol_plasmid_MPS](https://github.com/user-attachments/assets/a86c6de9-753d-4a93-9d85-4c78cb365725)
+
 
 
 

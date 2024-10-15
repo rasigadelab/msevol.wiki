@@ -1,5 +1,12 @@
 # Running a simulation with the pilot *msevol* AMR ecosystem   
 
+## Simulation process
+
+The *msevol* simulator first parses a set of .csv files containing the user-defined, initial configuration of the ecosystem (see [format](#Input-format)). Then it runs one single, stochastic simulation on this run for a user-defined number of steps. At each time step, the graph is evolved through the sequential application of the model [events](https://github.com/rasigadelab/msevol/wiki/Current-Biological-Model#Biological-Events); and *msevol* regularly stores the current graph configuration in output .csv files structured similarly to the input files, with an additional column indicating the corresponding time of saving. 
+
+> It is important to note that each event is applied to agents and/or edges in random order to avoid any bias related to the processing sequence. This ensures that no agent is systematically favored due to its position in the order during the application an event (e.g. the first bacterial cell to experience the birth event have access to more resources than the second). However, to date, the events are applied sequentially in a fixed order, which may slightly bias the occurrence of certain events. For example, cell death systematically occurs after the growth event, which increases the available pool of bacteria for this event, resulting in an apparent mortality rate that is slightly higher than what would expected from the input death probability. Nevertheless, this bias applies uniformly across all agents and should not favor one over the other. 
+
+
 ## Input format
 
 The C++ simulator reads a set of .csv files containing the initial configuration of the ecosystem (i.e. the user-defined sets of unique agents and their hierarchical relationships), organized as a relational database. These files include details about the graph's vertices (such as IDs and optional attributes) and additional files describing the relationships between vertices, i.e. the edges (including source, target, and optional edge attributes like multiplicity). Due to the requirements of our C++ implementation based on metaprogramming, it is necessary to have one table for each type of admissible vertex and one table for each admissible type of edge, resulting in a total of 22 different tables whose names and format are detailed in below.
@@ -81,4 +88,26 @@ _Admissible inclusion edges tables are all named “Edge_**containee**_**contain
 
 ## Command to run the simulation
 
+Once a configuration has been created (i.e. input .csv tables stored in a given folder), a simulation can be launched on this configuration using the following command:
+
+```
+bin/msevolcli.exe RUN 100 1 bin/myfolder_in bin/myfolder_out 1 2
+```
+
+where : 
+* `bin/msevolcli.exe` is the relative path to the CLI executable
+* `100` and `1` represent respectively the number of intermediate savings (n_writes) and the number of step between interdemiate savings (n_steps)
+* `bin/myfolder_in` is the relative path of the folder containing the initial graph input
+* `bin/myfolder_ou` is the relative path of the folder where to store the evolved graph states (output)
+* `1` and `2` represent the two random seeds used during a run (s1 & s2 arguments)
+
+
+
 ## Results of a simulation
+
+The *msevol* core C++ simulator does not perform any analysis of the output graph. Please refer to the [companion Rmsevol R package](https://github.com/rasigadelab/msevol/wiki/Using-msevol-with-R) if needed.
+
+
+
+
+

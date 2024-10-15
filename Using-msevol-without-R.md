@@ -107,6 +107,12 @@ where :
 
 The *msevol* core C++ simulator does not perform any analysis of the output graph. Please refer to the [companion Rmsevol R package](https://github.com/rasigadelab/msevol/wiki/Using-msevol-with-R) if needed.
 
+<br>
+
+
+# Editing a new biological model
+
+
 
 
 

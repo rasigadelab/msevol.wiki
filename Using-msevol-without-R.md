@@ -72,7 +72,9 @@ _Admissible inclusion edges tables are all named “Edge_**containee**_**contain
 </details>
 
 
+<u> Figure : Format of a graph configuration input (Example) </u>
 
+![msevol_csv_input_files_examples](https://github.com/user-attachments/assets/d929e2b0-41bd-4f57-9163-b697cd3e4b64)
 
 
 <br>

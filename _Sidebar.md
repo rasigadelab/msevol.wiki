@@ -5,6 +5,7 @@
 
 # Usage
 * Download and Setup
+* [Using the core C++ simulator](https://github.com/rasigadelab/msevol/wiki/Using-msevol-without-R)
 * [Using *msevol* with R](https://github.com/rasigadelab/msevol/wiki/Using-msevol-with-R)
 
 # Examples

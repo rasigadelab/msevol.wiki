@@ -42,27 +42,6 @@ Relative fitness = 0.7 | 0.020 | ~0.026
 
 # Minimal Selective Pressure for the maintenance of non-parasitic, costly resistant plasmid
 
-We aim to determine the minimal selective stress allowing the persistence of a costly plasmid, as a function of its features in term of fitness cost, resistance, loss and transfer probabilities<sup>[1](#Stewart1977)</sup>. Such a threshold can be easily determined analytically for a non-mobile plasmid (i.e. transfer = 0) using a simple ODE model (see Figure below).   
- 
-<u> Figure : Theoretical persistence of a single plasmid as a function of antibiotic-induced death rate (i.e. selection)
-
-> Formulas for MPS and MIC were determined using the following ODE system modeling the dynamics of one plasmid in on single lineage : 
-
-$` \begin{cases}
-    \frac{dB_{p}}{dt} = \alpha (1-c) (1-\frac{B_{p} + B}{K})B_{p} - \left( \mu_0 +(1-R)\mu_{kill}  + \lambda_{loss} \right) B_{p} \\
-    \frac{dB}{dt} = \alpha (1-\frac{ B_{p} + B}{K})B - \left(\mu_0 + \mu_{kill} \right)+ B + \lambda_{loss}B_{p}
-\end{cases}`$
-
-> where $`K`$ is the carrying capacity of the environment, $`B_p`$ and $`B`$ are respectively the number of plasmid-bearing and plasmid-free bacterial cells in the environment,  $`\alpha`$ and $`\mu_{kill}`$ are the basal growth and death rates of the cells,  $`\mu_{kill}`$ is the death rate induced by antibiotic, $`c`$ is the growth penalization induced by the plasmid,  $`R`$ its resistance and $`\lambda_{loss}`$ its constant segregation rate.  $`c`$ 
-> The stability of the equilibrium point corresponding to plasmid persistence was assessed by analyzing the eigenvalue of the Jacobian matrix at this point, and thresholds were obtained as values rendering this equilibrium unstable.
-
-![msevol_plasmid_MPS](https://github.com/user-attachments/assets/28406c2e-9584-42d0-9108-619c57eba35f)
-
-
-<br> 
-
-<u> Figure : *msevol* Minimum Persistence Stress according to plasmid features </u>
-> We simulated the dynamics of a single lineage carrying a resistant plasmid with varying characteristics. For each plasmid, the order of magnitude of the MSP was first determined using a coarse pressure grid, and then refined around this value (see the complete code for details [LIEN A METTRE]). 
 
 
 

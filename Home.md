@@ -31,7 +31,7 @@ The core of the *msevol* simulator is programmed in C++. It includes:
 
 * a command-line interface (the executable msevolcli.exe, `msevolcli` part of the project), actually running a simulation with any admissible initial configuration (stored as a set .csv files, see format [here](https://github.com/rasigadelab/msevol/wiki/Using-msevol-without-R#input-format)) without requiring any C++ programming.
 
-In addition to the core C++ simulator, the *msevol* software also includes Rmsevol, a companion R package developed to enhance usability. Rmsevol facilitate model input/output formatting, handle the execution of the .exe file, and provide tools for data visualization and analysis.
+In addition to the core C++ simulator, the *msevol* software also includes Rmsevol, a companion R package developed to enhance usability. [Rmsevol](https://github.com/rasigadelab/msevol/wiki/Using-msevol-with-R) facilitates model input/output formatting, handle the execution of the .exe file, and provide tools for data visualization and analysis.
 
 
 

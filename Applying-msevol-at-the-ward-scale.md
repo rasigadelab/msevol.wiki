@@ -21,6 +21,9 @@ Briefly, users can implement a hospital ward as an R class (refer for instance t
 * Additional event methods that modify the graph structure to establish a new configuration for the next fixed period. Examples of these events include:
     * _**Patient admission**_: adding new patches to the graph with the appropriate archetype (e.g. with or without selective pressure), patch-to-patch diffusion edges (e.g. connections to other patients and/or healthcare worker patches), and bacterial status (e.g. colonized or not with certain bacteria upon admission).  
     * _**Patient discharge**_: removing patient patches from the ward by deleting the corresponding nodes and all associated edges from the graph model.
+    * _**Patient treatment initialization or cessation**_: switching the archetype of a patch from one without selective pressure to one with selective pressure, or vice versa.
+    * _**Patient isolation**_: deleting (or at least decreasing the diffusion coefficient of) the patch-to-patch incoming or outgoing diffusion edges of the patch to be isolated.
+    * _**Patient screening**_: storing in another data structure the bacterial content of the screened patch node. 
 
 
 

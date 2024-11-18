@@ -2,7 +2,7 @@ In its current C++ implementation, _msevol_ does not directly simulate hospital-
 
 The objective of the following scripts is to demonstrate, using basic bacterial models (e.g. transmission of a sensitive bacteria), how to integrate _msevol_ with R to simulate bacterial transmission within a hospital ward.
 
-# Implementation principle
+# Principle
 
 To integrate _msevol_ at the scale of a hospital, users can represent a ward as an R object, with events categorized into **ward-level** events and **bacterial events**. Ward-level events primarily alter the structure of the patient population (e.g. admissions, discharges, patient isolations). These can be thought of as a set of R instructions that modify the patch network at regular intervals (e.g. every 24 hours). Bacterial events, in contrast, focus on simulating the distribution and evolution of bacterial populations within a fixed patient structure. These events can be understood as a run of _msevol_ during the periods separating ward-level events.
 
@@ -27,7 +27,7 @@ Briefly, users can implement a hospital ward as an R class (refer for instance t
 
 
 
-# Cross-transmission of a sensitive bacteria in a hospital ward
+# Example : Cross-transmission of a sensitive bacteria in a hospital ward
 
 > Mettre ici le lien vers les scripts une fois ajoutés sur github.
 
@@ -44,8 +44,13 @@ We simulate the cross-transmission of a sensitive bacterial strain among patient
 **[Patient Screening]** Extensive, unrealistic screening is performed daily, meaning that every patient currently in the ward is tested each day. A test is considered positive if the patient harbors more than screening<sub>threshold</sub> bacteria (i.e. if the _msevol_ multiplicity of the inclusion edge exceeds the threshold), and negative otherwise. This extensive and complete data collection is then sampled at the end of the full simulation to mimic more realistic clinical practices, such as weekly sampling with a given compliance rate and potential false negatives due to imperfect test sensitivity.
 
 
+## R implementation
+
+### 1. Implementing the Ward class
+
+### 2. Running a single simulation
+
+### 3. Analyzing a single simulation
 
 
 
-
-## Output example

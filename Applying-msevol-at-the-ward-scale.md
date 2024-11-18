@@ -27,14 +27,24 @@ Briefly, users can implement a hospital ward as an R class (refer for instance t
 
 
 
-
-
-
-
 # Cross-transmission of a sensitive bacteria in a hospital ward
 
 > Mettre ici le lien vers les scripts une fois ajoutés sur github.
 
 ## Scenario
+
+We simulate the cross-transmission of a sensitive bacterial strain among patients in a ward of N<sub>bed</sub> with a given average occupancy. 
+
+**[Admission & Discharge]** Each day, a random number of patients is admitted, following a discrete uniform distribution between 0 and max<sub>admission</sub>. New patients entering the ward are either colonized/infected with the sensitive strain (with a probability of P<sub>colonized at admission</sub>) or uncolonized (with a probability of 1 - P<sub>colonized at admission</sub>). The average length of stay is fixed at LOS days, meaning that each day, any patient already present in the ward prior to current admissions can be discharged with a probability of p<sub>discharge</sub> = 1/LOS, regardless of their colonized/infected status or treatment status.
+
+**[Patient Treatment]** Patients admitted to the ward are assumed to be free of antibiotic treatment upon entry. Each day of their stay, they can start treatment with a probability of p<sub>treatment</sub>, independent of their colonization status. Patients undergoing treatment are assumed to exert a _msevol_ selective pressure (i.e. antimicrobial-induced killing of sensitive bacterial cells,applied during each 24-hour _msevol_ run). Treatment is discontinued after a fixed duration of D<sub>treatment</sub>.
+
+**[Cross-transmission]** Each patient is connected to other patients through symmetric diffusion edges, meaning that bacteria colonizing one patient can migrate to all other patients in the ward with the same probability of p<sub>diffusion</sub>. This transmission occurs during each 24-hour _msevol_ run.
+
+
+
+
+
+
 
 ## Output example

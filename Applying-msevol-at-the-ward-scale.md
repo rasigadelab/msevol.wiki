@@ -48,6 +48,24 @@ We simulate the cross-transmission of a sensitive bacterial strain among patient
 
 ### 1. Implementing the Ward class
 
+The script [Ward_class.R]() implements the previously described scenario.
+
+Briefly, a `Ward` is designed as an R6 class containing the following attributes:
+
+* `params`: a list containing the parameters of a run.
+* `prm`: a list of data tables containing the current configuration of the msevol graph (single).
+* `patient_info`: a data table storing information about both current and past patients.
+* `sample_info`: a data table storing the results of screening tests.
+* `current_time`: an integer representing the current time step of the simulation.
+* `info_archid`: a list of fixed, predefined indices for agents and archetypes (see LINK for further details).
+
+The `Ward` class encapsulates the following methods:
+
+ 
+
+
+
+
 ### 2. Running a single simulation
 
 ### 3. Analyzing a single simulation

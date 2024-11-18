@@ -4,6 +4,9 @@ The objective of the following scripts is to demonstrate, using basic bacterial 
 
 # Implementation principle
 
+To integrate _msevol_ at the scale of a hospital, users can represent a ward as an R object, with events categorized into **ward-level** events and **bacterial events**. Ward-level events primarily alter the structure of the patient population (e.g. admissions, discharges, patient isolations). These can be thought of as a set of R instructions that modify the patch network at regular intervals (e.g. every 24 hours). Bacterial events, in contrast, focus on simulating the distribution and evolution of bacterial populations within a fixed patient structure. These events can be understood as a run of _msevol_ during the periods separating ward-level events.
+
+
 
 
 # Cross-transmission of a sensitive bacteria in a hospital ward

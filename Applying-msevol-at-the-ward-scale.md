@@ -6,6 +6,25 @@ The objective of the following scripts is to demonstrate, using basic bacterial 
 
 To integrate _msevol_ at the scale of a hospital, users can represent a ward as an R object, with events categorized into **ward-level** events and **bacterial events**. Ward-level events primarily alter the structure of the patient population (e.g. admissions, discharges, patient isolations). These can be thought of as a set of R instructions that modify the patch network at regular intervals (e.g. every 24 hours). Bacterial events, in contrast, focus on simulating the distribution and evolution of bacterial populations within a fixed patient structure. These events can be understood as a run of _msevol_ during the periods separating ward-level events.
 
+Briefly, users can implement a hospital ward as an R class (refer for instance to [R6 class documentation](https://r6.r-lib.org/articles/Introduction.html)) with the following attributes and methods:
+
+**Attributes:**
+
+* A _msevol_ graph structure that represents the current state of the ward, including a fixed patient layout and their respective bacterial statuses.
+
+* Additional fields to store simulation parameters, as well as relevant follow-up information for the ward (e.g. patient characteristics, results of screening tests).
+
+
+**Methods:**
+
+* An event method (e.g. "run_step") which executes the C++ _msevol_ simulation using the current graph structure as input, and updates the simulation time by incrementing it by one period.
+* Additional event methods that modify the graph structure to establish a new configuration for the next fixed period. Examples of these events include:
+    * _**Patient admission**_: adding new patches to the graph with the appropriate archetype (e.g. with or without selective pressure), patch-to-patch diffusion edges (e.g. connections to other patients and/or healthcare worker patches), and bacterial status (e.g. colonized or not with certain bacteria upon admission).  
+    * _**Patient discharge**_: removing patient patches from the ward by deleting the corresponding nodes and all associated edges from the graph model.
+
+
+
+
 
 
 

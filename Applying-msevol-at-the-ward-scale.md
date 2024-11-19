@@ -638,5 +638,19 @@ Finally, the script [Ward_analysis.R]() demonstrates how to analyze the resultin
 
 <u> Table: summary statistics of the run 1 (without antibiotic treatment) </u>
 
-
+| Indicator |  Value (single run) |
+| ----------------------------- |--------------|
+| Total number of admission | n = 1562 |
+| Patient length of stay  (mean +/-sd [range]) |  5.9 +/- 5.4 [1; 41] days | 
+| Daily number of patients in the ward (mean +/-sd [range]) | 25.3 +/- 6.1 [10; 46] |
+| Total number of importation i.e. patients colonized at admission | 138 (8.8 % of total admission) |
+| True Daily number of colonized patients in the ward (mean +/-sd [range]) | 4.0 +/- 2.9 [0; 15] |  
+| True Daily proportion of colonized patients in the ward (mean +/-sd [range]) | 15.7 +/- 10.4 [0; 55%] |  
+| Apparent number of colonized patients in the ward (mean +/-sd [range]) | 2.9 +/- 2.5 [0; 10] |  
+| Apparent proportion of colonized patients in the ward (mean +/-sd [range]) | 11.7 +/- 8.7 [0; 33%] |
+| Total number of hospital-acquired colonization | 106 (6.8% of total admission) |
+| Detected number of hospital-acquired colonization | 58 (3.7 % of total admission)|
+| True Daily number of transmissions (mean +/-sd [range]) | 0.3 +/- 0.6 [0; 4] | 
+| Detected number of transmissions (mean +/-sd [range]) | 1.1 +/- 1.6 [0; 7] |   
+  
 

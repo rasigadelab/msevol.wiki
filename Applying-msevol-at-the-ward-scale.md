@@ -29,11 +29,12 @@ Briefly, users can implement a hospital ward as an R class (refer for instance t
 
 # Example : Cross-transmission of a sensitive bacteria in a hospital ward
 
-> Mettre ici le lien vers les scripts une fois ajoutés sur github.
+> The example is available in the scripts [Ward_class.R](), [Ward_run.R]() and [Ward_analysis.R]() of the "Ward_example".
+
 
 ## Scenario
 
-We simulate the cross-transmission of a sensitive bacterial strain among patients in a ward of N<sub>bed</sub> with a given average occupancy. 
+The example simulate the cross-transmission of a sensitive bacterial strain among patients in a ward of N<sub>bed</sub> with a given average occupancy. 
 
 **[Admission & Discharge]** Each day, a random number of patients is admitted, following a discrete uniform distribution between 0 and max<sub>admission</sub>. New patients entering the ward are either colonized/infected with the sensitive strain (with a probability of P<sub>colonized at admission</sub>) or uncolonized (with a probability of 1 - P<sub>colonized at admission</sub>). The average length of stay is fixed at LOS days, meaning that each day, any patient already present in the ward prior to current admissions can be discharged with a probability of p<sub>discharge</sub> = 1/LOS, regardless of their colonized/infected status or treatment status.
 
@@ -45,8 +46,10 @@ We simulate the cross-transmission of a sensitive bacterial strain among patient
 
 <br>
 
-_Table of parameters_
 
+
+<details>
+<summary> Table of parameters </summary>
 
 |Category |Parameter    | Description                          | Units    | Values simulation A <br>*(no antibiotic)* |Values simulation B <br>*(antibiotics)*|
 |-----|-------------|--------------------------------------|----------|-------------------------------------------|---------------------------------------|
@@ -69,35 +72,43 @@ _Table of parameters_
 | Actual screening     | compliance                   | Compliance of actual sampling in the ward                               | -      | 0.90 | 0.90 |
 | Actual screening     | sensitivity                  | Sensitivity of actual sampling in the ward                              | -      | 0.90 | 0.90 |
 
-
-
-
-## R implementation
-
-### 1. Implementing the Ward class
-
-The script [Ward_class.R]() implements the previously described scenario.
-
-Briefly, a `Ward` is designed as an R6 class containing the following attributes:
-
-* `params`: a list containing the parameters of a run.
-* `prm`: a list of data tables containing the current configuration of the msevol graph (single).
-* `patient_info`: a data table storing information about both current and past patients.
-* `sample_info`: a data table storing the results of screening tests.
-* `current_time`: an integer representing the current time step of the simulation.
-* `info_archid`: a list of fixed, predefined indices for agents and archetypes (see LINK for further details).
-
-The `Ward` class encapsulates the following methods:
-
- 
+</details>
 
 
 
 
 
-### 2. Running a single simulation
+## Details on the R implementation
 
-### 3. Analyzing a single simulation
+### Class Ward
+
+Briefly, a `Ward` is designed in [Ward_class.R]() as an R6 class, whose only key attributes and methods are detailed below.
+
+#### Fields
+
+A Ward is defined by the following components: (1) a list containing the parameters of a run (`params`); (2) a list of data tables representing the current configuration of the msevol graph (`prm`); (3,4) data tables storing information about both current and past patients (`patient_info`) and the results of screening tests (`sample_info`); and (5)an integer tracking the current time step of the simulation (`current_time`). Additionally, the `Ward` class encapsulates a field called `info_archid`, which is a list of fixed, predefined indices for agents and archetypes. In the current scenario, this field remains constant throughout the entire simulation:
+```
+info_archid = list(
+  patchArchetype_nopressure = 0, 
+  patchArchetype_pressure = 1, 
+  cellArchetype_sensitive = 0, 
+  cell_sensitive = 0, 
+  chromosomeArchetype_sensitive = 0, 
+  chromosome_sensitive = 0
+)
+```
+The `info_archid` field is specific to the simulated bacterial and patch models. It is primarily used by ward events (for example, treatments are only possible for patches with the archetype set to 'patchArchetype_nopressure', i.e. 0).  This field is also utilized by the `refill_prm_function`, whose key role will be explained later.
+
+
+#### Key methods
+
+
+
+
+
+### Running a single simulation
+
+### Analyzing a single simulation
 
 
 

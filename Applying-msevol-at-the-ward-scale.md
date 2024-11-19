@@ -623,5 +623,20 @@ This first example, without antibiotics, does not include specific temporary fol
 
 Finally, the script [Ward_analysis.R]() demonstrates how to analyze the resulting Ward object to monitor ward occupancy, the time dynamics of patients colonized by sensitive bacteria (either true colonization or detected through screening), and the number of hospital-acquired colonizations. The corresponding code, highly specific from our use-case, is not provided here; only the results are displayed.
 
-#### 
+<u> Figure : Patients dynamics </u>
+
+![msevol_ward_noatb_occupancy](https://github.com/user-attachments/assets/4af47824-f578-49f6-8933-a460e69253ed)
+
+<u> Figure : Colonized patients dynamics </u>
+
+![msevol_ward_noatb_colonizations](https://github.com/user-attachments/assets/994a4694-6af0-47d1-8a6c-3ee6563da4ad)
+
+<u> Figure : Hospital-acquired transmission </u>
+
+![msevol_ward_noatb_hai](https://github.com/user-attachments/assets/89b238c5-5532-474c-a3e3-5ab3c17b50a1)
+
+
+<u> Table: summary statistics of the run 1 (without antibiotic treatment) </u>
+
+
 

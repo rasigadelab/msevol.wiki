@@ -603,10 +603,26 @@ for(ti in 1:365){
 
 ```
 ## SIMULATES MORE REALISTIC SCREENING
-actual_sample_info <- actual_screening(my_ward$sample_info,
-                                       period = 7, 
-                                       compliance = 0.9, 
-                                       sensitivity = 0.9)
+
+actual_screening <- function(true_sample_data, period = 7, compliance = 0.9, sensitivity = 0.9){
+  
+  ## Periodic sampling only (e.g. weekly)
+  actual_sample_info <-true_sample_data[time%%period == 1,] 
+  
+  ## Compliance
+  actual_sample_info <- actual_sample_info[sample(1:nrow(actual_sample_info), rbinom(1, nrow(actual_sample_info), compliance)),]
+  
+  ## Sensitivity
+  actual_sample_info[, test_status:= true_status]
+  positive_screening_idx <- which(actual_sample_info$true_status=="Sensitive")
+  false_positive_idx <- sample( positive_screening_idx, rbinom(1, length(positive_screening_idx), 1-sensitivity))
+  actual_sample_info[false_positive_idx, test_status:="Free"]
+  
+  ## output
+  return(actual_sample_info)
+}
+
+actual_sample_info <- actual_screening(my_ward$sample_info)
 
 
 

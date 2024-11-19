@@ -26,10 +26,10 @@ Briefly, users can implement a hospital ward as an R class (refer for instance t
     * _**Patient screening**_: storing in another data structure the bacterial content of the screened patch node. 
 
 <br>
-<br>
-![msevol_ward_principle](https://github.com/user-attachments/assets/703de96e-5b80-4f27-9b7a-31f2173557a9)
 
-<br>
+![msevol_ward_principle](https://github.com/user-attachments/assets/e6c66b1c-fcaf-4c56-b609-dfa7baee798a)
+
+
 <br>
 
 

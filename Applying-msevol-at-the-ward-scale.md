@@ -102,6 +102,240 @@ The `info_archid` field is specific to the simulated bacterial and patch models.
 
 #### Key methods
 
+Methods mandatory include a contructor (`initialize`) that creates a new ward with a list of user-defined input parameters. In the current scenario, this constructor calls the methods `initialize_patient` (to generate the initial  `patient_info` data table), and  `initialize_prm` (to generate the initial model graph including both the bacterial model and the patch network).
+  
+<details>
+<summary> Code of 'initialize_patient' </summary>
+
+``` 
+initialize_patient = function(){    
+      stopifnot(self$params$n_patients >= self$params$n_colonized)
+
+      patient_info <- format_patient_info()    
+      
+      if(self$params$n_patients>0){      
+        patient_info <- rbind(patient_info,
+                              data.table(
+                                idx = 0:(self$params$n_patients - 1),
+                                admission_day = 0,
+                                status_at_admission = "Free",
+                                under_treatment = FALSE
+                              ),
+                              fill = TRUE)
+        
+        ## If needed, adding colonized patients 
+        if(self$params$n_colonized > 0){
+          idx_to_change <- sample(patient_info$idx,
+                                  self$params$n_colonized, 
+                                  replace = FALSE)
+          patient_info[idx %in% idx_to_change, status_at_admission:=  "Sensitive"]
+        }  
+      }
+      
+      self$patient_info <- patient_info
+    },
+    
+
+``` 
+</details>
+
+<details>
+<summary> Code of 'initialize_prm' </summary>
+
+``` 
+initialize_prm = function(){
+      
+      ## Fixed archetype IDs (mandatory for refill)
+      self$info_archid <- list(
+        patchArchetype_nopressure = 0,
+        patchArchetype_pressure = 1,
+        cellArchetype_sensitive = 0,
+        cell_sensitive = 0,
+        chromosomeArchetype_sensitive = 0,
+        chromosome_sensitive = 0)
+      
+      
+      ## Create the "bacterial" graph model
+      prm <- emptymodel() %>%
+        chromosomeArchetype(self$info_archid$chromosomeArchetype_sensitive,
+                            fitness = self$params$basal_growth,
+                            survival = self$params$basal_survival) %>%
+        chromosome(self$info_archid$chromosome_sensitive, 
+                   self$info_archid$chromosomeArchetype_sensitive) %>%  
+        cellArchetype(self$info_archid$cellArchetype_sensitive) %>% 
+        cell(self$info_archid$cell_sensitive,
+             self$info_archid$cellArchetype_sensitive) %>% 
+        assign("Chromosome", self$info_archid$chromosome_sensitive, 
+               "Cell", self$info_archid$cell_sensitive)
+      
+      
+      ## Add the initial patch archetypes
+      prm <- prm%>%
+        patchArchetype(self$info_archid$patchArchetype_nopressure, 
+                       capacity = self$params$carrying_capacity,
+                       pressure = c(0, 0)) %>%
+        patchArchetype(self$info_archid$patchArchetype_pressure, 
+                       capacity = self$params$carrying_capacity,
+                       pressure = c(self$params$antibiotic_pressure, 0))
+      
+      
+      ## Add patients from "patients_info"
+      current_patients <- self$patient_info[is.na(discharge_day), ]
+      if(nrow(current_patients)){
+        for(patients_i in 1:nrow(current_patients)){
+          
+          ## create patient
+          prm <- prm %>%  
+            patch(current_patients[patients_i,]$idx, 
+                  ifelse(current_patients[patients_i,]$under_treatment,
+                         self$info_archid$patchArchetype_pressure,
+                         self$info_archid$patchArchetype_nopressure))
+          
+          ## connect patient to bacteria
+          if(current_patients[patients_i,]$status_at_admission == "Sensitive"){
+            prm <- prm %>%  
+              assign("Cell",self$info_archid$cell_sensitive,
+                     "Patch", current_patients[patients_i,]$idx,
+                     mult = self$params$carrying_capacity) ## TO DO : moduler par growth & surv.
+          }
+          
+          ## connect patient to existing patients
+          if(patients_i >1){
+            for(i in 1:(patients_i-1)){
+              prm <- prm %>%  
+                diffusion(current_patients[patients_i,]$idx,
+                          current_patients[i,]$idx,
+                          diffusion = self$params$diffusion_patch_to_patch,
+                          symmetric = TRUE)
+            }
+          }
+        }
+      }
+    
+      ## update "Ward"
+      self$prm <- prm
+    },
+``` 
+</details>
+
+<details>
+<summary> Code of 'initialize' </summary>
+``` 
+initialize = function(params) {
+      self$params <- params
+      self$current_time <- 0
+      self$initialize_patient()
+      self$initialize_prm()
+      self$sample_info <- format_sample_info()
+      self$screen_patients()
+    },
+```
+</details>
+
+
+Methods also include `run_step`, a function that actually launches the _msevol_ run,  extracts the final graph state to update the `prm` field of the ward and updates the current time.  
+
+
+<details>
+<summary>Method run_step</summary>
+
+```
+ run_step = function(){
+    
+        # Run msevol with clean up
+        mse_res <- Rmsevol::mse_run(prm = self$prm,
+                                    path = self$params$run_path,
+                                    n_steps = self$params$run_n_steps,
+                                    n_writes = self$params$run_n_writes,
+                                    s1 = sample(1E9, 1),
+                                    s2 = sample(1E9, 1))
+
+        Rmsevol::mse1.cleanup_csv(self$params$run_path)
+
+
+        ## Update prm
+        self$prm <- Rmsevol::mse1.extract_prm_from_mseres(mse_res,
+                                                          self$params$run_n_steps*
+                                                            self$params$run_n_writes)
+        ## refill prm
+        self$prm <- refill_prm_function(self$prm, self$params, self$info_archid)
+        
+        ## Update time
+        self$current_time <- self$current_time + 1
+    },
+```
+
+> Please note the 'refill' step. The graph generated by the _msevol_ run may lack certain bacterial species or patch archetypes. For example, a soon as the last sensitive bacteria die (e.g. under the action of antibiotics),  the agent and all their content and associated archetypes are suppressed from the graph to maintain compactness. If these bacteria (and content) are not re-declared in the model, any ward event written in R, which only manipulates the ‘prm’ data table without validating the graph’s integrity, could result in errors. For instance, a patient colonized at admission might be assigned a cell index corresponding to an undefined agent.  The `refill_prm_function` is specific to the bacterial model; it uses indexes stored in `info_archid` and model parameters to declare agents that are subsequently manipulated by the ward events.
+
+```
+refill_prm_function <- function(prm, params, info_archid){
+  
+  
+  ## Add missing patch archetypes if needed
+  
+  if(!(info_archid$patchArchetype_nopressure %in% prm$Vertex_PatchArchetype$id)){
+    prm <- prm %>%
+       patchArchetype(info_archid$patchArchetype_nopressure,
+                      capacity = params$carrying_capacity,
+                      pressure = c(0,0))
+  }
+  
+  if(!(info_archid$patchArchetype_pressure %in% prm$Vertex_PatchArchetype$id)){
+    prm <- prm %>%
+      patchArchetype(info_archid$patchArchetype_pressure,
+                     capacity = params$carrying_capacity,
+                     pressure = c(params$antibiotic_pressure,0))
+  }
+
+  
+  ## Check chromosome archetype
+  if(!(info_archid$chromosomeArchetype_sensitive %in% prm$Vertex_ChromosomeArchetype$id)){
+    prm <- prm %>%
+      chromosomeArchetype(id = info_archid$chromosomeArchetype_sensitive,
+                          fitness = params$basal_growth, 
+                          survival = params$basal_survival)
+  }
+  
+  ## Check chromosome
+  if(!(info_archid$chromosome_sensitive %in% prm$Vertex_Chromosome$id)){
+    prm <- prm %>%
+      chromosome(id = info_archid$chromosome_sensitive,
+                 type = info_archid$chromosomeArchetype_sensitive)
+    
+  }
+  
+  ## Check cell archetype
+  if(!(info_archid$cellArchetype_sensitive %in% prm$Vertex_CellArchetype$id)){
+    prm <- prm %>%
+      cellArchetype(id = info_archid$cellArchetype_sensitive)
+  }
+  
+  ## Check cell
+  if(!(info_archid$cell_sensitive %in% prm$Vertex_Cell$id)){
+    prm <- prm %>%
+      cell(id = info_archid$cell_sensitive,
+                 type = info_archid$cellArchetype_sensitive)%>%
+      assign("Chromosome", info_archid$chromosome_sensitive,
+             "Cell", info_archid$cell_sensitive)
+    
+  }
+  
+  ##
+  return(prm)
+  
+}
+
+```
+
+
+
+*  `admit_patients` : Ward event for patient admission  
+*  `discharge_patient` : Ward event for patient discharge  
+*  ` start_treatment` : Ward event for antibiotic treatment initiation  
+*  `stop_treatment` : Ward event for antibiotic treatment stop  
+*  `screen_patients` : Ward event for daily patient extensive screening  
+
+
 
 
 

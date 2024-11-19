@@ -29,10 +29,9 @@ Briefly, users can implement a hospital ward as an R class (refer for instance t
 
 
 
-
 # Example : Cross-transmission of a sensitive bacteria in a hospital ward
 
-> The example is available in the scripts [Ward_class.R](), [Ward_run.R]() and [Ward_analysis.R]() of the "Ward_example".
+> The example is available in the scripts [Ward_class.R](https://github.com/rasigadelab/msevol/blob/master/examples/exemple_ward/Ward_class.R), [Ward_run.R](https://github.com/rasigadelab/msevol/blob/master/examples/exemple_ward/Ward_run.R) and [Ward_analysis.R](https://github.com/rasigadelab/msevol/blob/master/examples/exemple_ward/Ward_analysis.R) of the "Ward_example".
 
 
 ## Scenario
@@ -85,7 +84,7 @@ The example simulate the cross-transmission of a sensitive bacterial strain amon
 
 ### Class Ward
 
-Briefly, a `Ward` is designed in [Ward_class.R]() as an R6 class, whose only key attributes and methods are detailed below.
+Briefly, a `Ward` is designed in [Ward_class.R](https://github.com/rasigadelab/msevol/blob/master/examples/exemple_ward/Ward_class.R) as an R6 class, whose only key attributes and methods are detailed below.
 
 #### Fields
 
@@ -519,7 +518,7 @@ screen_patients = function(){
 
 ### Running a single simulation
 
-The script [Ward_run.R]() demonstrates the use of the `Ward` class to execute a simulation. It performs two distinct simulations: one without antibiotic treatment and one with it. In summary, running a simulation involves initializing the ward, iterating through a loop that repeats (some of) the ward events, and, if necessary, performing intermediate ward follow-ups (e.g. tracking the number of patients under antibiotics), which may not be explicitly included in the Ward definition.
+The script [Ward_run.R](https://github.com/rasigadelab/msevol/blob/master/examples/exemple_ward/Ward_run.R) demonstrates the use of the `Ward` class to execute a simulation. It performs two distinct simulations: one without antibiotic treatment and one with it. In summary, running a simulation involves initializing the ward, iterating through a loop that repeats (some of) the ward events, and, if necessary, performing intermediate ward follow-ups (e.g. tracking the number of patients under antibiotics), which may not be explicitly included in the Ward definition.
 
 #### Step 1 - Run configuration (packages, working directory)
 
@@ -621,7 +620,7 @@ This first example, without antibiotics, does not include specific temporary fol
 
 ### Analyzing a single simulation
 
-Finally, the script [Ward_analysis.R]() demonstrates how to analyze the resulting Ward object to monitor ward occupancy, the time dynamics of patients colonized by sensitive bacteria (either true colonization or detected through screening), and the number of hospital-acquired colonizations. The corresponding code, highly specific from our use-case, is not provided here; only the results are displayed.
+Finally, the script [Ward_analysis.R](https://github.com/rasigadelab/msevol/blob/master/examples/exemple_ward/Ward_analysis.R) demonstrates how to analyze the resulting Ward object to monitor ward occupancy, the time dynamics of patients colonized by sensitive bacteria (either true colonization or detected through screening), and the number of hospital-acquired colonizations. The corresponding code, highly specific from our use-case, is not provided here; only the results are displayed.
 
 <u> Figure : Patients dynamics </u>
 

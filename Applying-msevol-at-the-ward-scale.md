@@ -6,6 +6,13 @@ The objective of the following scripts is to demonstrate, using basic bacterial 
 
 To integrate _msevol_ at the scale of a hospital, users can represent a ward as an R object, with events categorized into **ward-level** events and **bacterial events**. Ward-level events primarily alter the structure of the patient population (e.g. admissions, discharges, patient isolations). These can be thought of as a set of R instructions that modify the patch network at regular intervals (e.g. every 24 hours). Bacterial events, in contrast, focus on simulating the distribution and evolution of bacterial populations within a fixed patient structure. These events can be understood as a run of _msevol_ during the periods separating ward-level events.
 
+<br>
+
+![msevol_ward_principle](https://github.com/user-attachments/assets/e6c66b1c-fcaf-4c56-b609-dfa7baee798a)
+
+<br>
+
+
 Briefly, users can implement a hospital ward as an R class (refer for instance to [R6 class documentation](https://r6.r-lib.org/articles/Introduction.html)) with the following attributes and methods:
 
 **Attributes:**
@@ -25,12 +32,6 @@ Briefly, users can implement a hospital ward as an R class (refer for instance t
     * _**Patient isolation**_: deleting (or at least decreasing the diffusion coefficient of) the patch-to-patch incoming or outgoing diffusion edges of the patch to be isolated.
     * _**Patient screening**_: storing in another data structure the bacterial content of the screened patch node. 
 
-<br>
-
-![msevol_ward_principle](https://github.com/user-attachments/assets/e6c66b1c-fcaf-4c56-b609-dfa7baee798a)
-
-
-<br>
 
 
 

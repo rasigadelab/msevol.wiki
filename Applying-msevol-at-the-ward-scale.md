@@ -43,6 +43,10 @@ We simulate the cross-transmission of a sensitive bacterial strain among patient
 
 **[Patient Screening]** Extensive, unrealistic screening is performed daily, meaning that every patient currently in the ward is tested each day. A test is considered positive if the patient harbors more than screening<sub>threshold</sub> bacteria (i.e. if the _msevol_ multiplicity of the inclusion edge exceeds the threshold), and negative otherwise. This extensive and complete data collection is then sampled at the end of the full simulation to mimic more realistic clinical practices, such as weekly sampling with a given compliance rate and potential false negatives due to imperfect test sensitivity.
 
+<br>
+
+_Table of parameters_
+
 
 |Category |Parameter    | Description                          | Units    | Values simulation A <br>*(no antibiotic)* |Values simulation B <br>*(antibiotics)*|
 |-----|-------------|--------------------------------------|----------|-------------------------------------------|---------------------------------------|
@@ -87,7 +91,7 @@ The `Ward` class encapsulates the following methods:
 
  
 
-_Table of parameters_
+
 
 
 

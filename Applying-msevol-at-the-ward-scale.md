@@ -25,6 +25,7 @@ Briefly, users can implement a hospital ward as an R class (refer for instance t
     * _**Patient isolation**_: deleting (or at least decreasing the diffusion coefficient of) the patch-to-patch incoming or outgoing diffusion edges of the patch to be isolated.
     * _**Patient screening**_: storing in another data structure the bacterial content of the screened patch node. 
 
+<br>
 
 
 
@@ -517,6 +518,106 @@ screen_patients = function(){
 
 
 ### Running a single simulation
+
+The script [Ward_run.R]() demonstrates the use of the `Ward` class to execute a simulation. It performs two distinct simulations: one without antibiotic treatment and one with it. In summary, running a simulation involves initializing the ward, iterating through a loop that repeats (some of) the ward events, and, if necessary, performing intermediate ward follow-ups (e.g. tracking the number of patients under antibiotics), which may not be explicitly included in the Ward definition.
+
+<u> Step 1 - Run configuration (packages, working directory) </u>
+
+```
+##----------------------------------------------------------------------------##
+## Options, packages and generic functions
+##----------------------------------------------------------------------------##
+
+## WORKING DIRECTORY
+## Make sure the the working directory is Rmsevol, i.e. the root folder that
+## directly contains 'bin' (with the msevolcli.exe client)
+
+getwd()
+
+
+## PACKAGES
+
+library(data.table)
+library(tidyr)
+library(ggplot2)
+library(visNetwork)
+library(bit64)
+library(Rmsevol)
+library(R6)
+library(gridExtra)
+
+
+## WARD class
+source("../examples/exemple_ward/Ward_class.R")
+
+```
+
+<u> Step 2 - Create a new ward </u>
+
+```
+##----------------------------------------------------------------------------##
+## RUN 1 - NO ANTIBIOTIC TREATMENT
+##----------------------------------------------------------------------------##
+
+my_params <- list(
+  # graph model
+  basal_growth = 0.1, 
+  basal_survival = 0.99, 
+  carrying_capacity = 1E6,
+  antibiotic_pressure = 0.1,
+  diffusion_patch_to_patch = 2.5E-11,
+  # Initial state
+  n_patients = 25,
+  n_colonized = 0,
+  # "Ward" event
+  max_admission = 8,
+  prop_sensitive_at_admission =0.10,
+  proba_discharge = 1/6,
+  screening_threshold = 100, 
+  ##run param
+  run_path="ward_test",
+  run_n_steps = 24*10,
+  run_n_writes = 1
+)
+
+my_ward <- Ward$new(params = my_params)
+```
+
+<u> Step 3 - Run the loop  </u>
+
+```
+for(ti in 1:365){
+  my_ward$run_step()
+  my_ward$discharge_patient()
+  my_ward$admit_patients()
+  my_ward$screen_patients()
+}
+```
+
+<u> Step 4 - If needed, simulate more realistic screening and save outputs </u>
+
+```
+## SIMULATES MORE REALISTIC SCREENING
+actual_sample_info <- actual_screening(my_ward$sample_info,
+                                       period = 7, 
+                                       compliance = 0.9, 
+                                       sensitivity = 0.9)
+
+
+
+## Saving example results
+
+saveRDS(my_ward, 
+        "../examples/exemple_ward/ward_NoATB.rds")
+
+
+saveRDS(actual_sample_info,
+        "../examples/exemple_ward/ward__NoATB_screening.rds")
+```
+
+This first example, without antibiotics, does not include specific temporary follow-up. This is because, with extensive screening, the time dynamics of the number of (colonized) patients in the ward are readily available. A second example, including antibiotic treatments and the regular follow up of the number of treated patients, is also included in the script.
+
+
 
 ### Analyzing a single simulation
 

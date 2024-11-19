@@ -44,6 +44,30 @@ We simulate the cross-transmission of a sensitive bacterial strain among patient
 **[Patient Screening]** Extensive, unrealistic screening is performed daily, meaning that every patient currently in the ward is tested each day. A test is considered positive if the patient harbors more than screening<sub>threshold</sub> bacteria (i.e. if the _msevol_ multiplicity of the inclusion edge exceeds the threshold), and negative otherwise. This extensive and complete data collection is then sampled at the end of the full simulation to mimic more realistic clinical practices, such as weekly sampling with a given compliance rate and potential false negatives due to imperfect test sensitivity.
 
 
+|Category |Parameter    | Description                          | Units    | Values simulation A <br>*(no antibiotic)* |Values simulation B <br>*(antibiotics)*|
+|-----|-------------|--------------------------------------|----------|-------------------------------------------|---------------------------------------|
+|Time | T<sub>events</sub> | Period separating ward events | h        | 24                                        | 24                                    |
+|Time | dt                 | Duration of a msevol step     | h        | T<sub>events</sub>/240 = 0.1              | T<sub>events</sub>/240 = 0.1          |
+|msevol |basal_growth        | Maximal birth probability of a sensitive cell without competition          |per cell per dt | 0.1                                 | 0.1                                   |
+|msevol |basal_survival      | Maximal survival probability without antibiotic-killing | per cell per dt  |0.99  | 0.99  |
+|msevol | carrying_capacity  | Maximal bacterial population in a patch     | cells     | 1E6              |1E6          |
+|msevol | antibiotic_pressure| Antibiotic-induced death probability of a fully sensitive cell in a patient under antibiotic treatment | per cell per dt | 0.1 |0.1 |
+|msevol | diffusion_patch_to_patch  | Probability that a cell migrate from one patient to another connected patient | per cell per dt per diffusion edge | 2.5E-11 | 2.5E-11 |
+|Ward (R) | max_admission     | Maximum number of admitted patients per T<sub>events</sub>  | patients  | 8 | 8 |
+|Ward (R) |  prop_sensitive_at_admission | Proportion of patients colonized by the sensitive bacteria at admission  | - | 0.10   | 0.10 |
+|Ward (R) |  proba_discharge             | Probability for a patient to be discharge  during T<sub>events</sub>     | per patient per day | 1/6 | 1/6 |
+|Ward (R) |  screening_threshold         | Minimal number of bacteria colonizing a patient to induce a positive test| cells     |  100 |100 |
+|Ward (R) |  proba_initiate_antibiotherapy | Probability that a patient without treatment start an antibiotics      | per patient per day | - |0.05 |
+|Ward (R) |  duration_antibiotherapy       | Duration of an antibiotic treatment                                    | days      | - | 5 |
+| Initial state | n_patients               | Initial total number of patients in the ward                           | patches   | 25  | 25 |
+| Initial state | n_colonized              | Initial number of colonized patients in the ward                       | patches   | 0 | 0 |
+| Actual screening     | period                   | Frequency of actual sampling in the ward                               | days      | 7 | 7 |
+| Actual screening     | compliance                   | Compliance of actual sampling in the ward                               | -      | 0.90 | 0.90 |
+| Actual screening     | sensitivity                  | Sensitivity of actual sampling in the ward                              | -      | 0.90 | 0.90 |
+
+
+
+
 ## R implementation
 
 ### 1. Implementing the Ward class
@@ -63,6 +87,7 @@ The `Ward` class encapsulates the following methods:
 
  
 
+_Table of parameters_
 
 
 

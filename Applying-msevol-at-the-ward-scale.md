@@ -521,7 +521,7 @@ screen_patients = function(){
 
 The script [Ward_run.R]() demonstrates the use of the `Ward` class to execute a simulation. It performs two distinct simulations: one without antibiotic treatment and one with it. In summary, running a simulation involves initializing the ward, iterating through a loop that repeats (some of) the ward events, and, if necessary, performing intermediate ward follow-ups (e.g. tracking the number of patients under antibiotics), which may not be explicitly included in the Ward definition.
 
-<u> Step 1 - Run configuration (packages, working directory) </u>
+#### Step 1 - Run configuration (packages, working directory)
 
 ```
 ##----------------------------------------------------------------------------##
@@ -552,7 +552,7 @@ source("../examples/exemple_ward/Ward_class.R")
 
 ```
 
-<u> Step 2 - Create a new ward </u>
+#### Step 2 - Create a new ward
 
 ```
 ##----------------------------------------------------------------------------##
@@ -583,7 +583,7 @@ my_params <- list(
 my_ward <- Ward$new(params = my_params)
 ```
 
-<u> Step 3 - Run the loop  </u>
+#### Step 3 - Run the loop
 
 ```
 for(ti in 1:365){
@@ -594,7 +594,7 @@ for(ti in 1:365){
 }
 ```
 
-<u> Step 4 - If needed, simulate more realistic screening and save outputs </u>
+#### Step 4 - If needed, simulate more realistic screening and save outputs 
 
 ```
 ## SIMULATES MORE REALISTIC SCREENING
@@ -621,5 +621,7 @@ This first example, without antibiotics, does not include specific temporary fol
 
 ### Analyzing a single simulation
 
+Finally, the script [Ward_analysis.R]() demonstrates how to analyze the resulting Ward object to monitor ward occupancy, the time dynamics of patients colonized by sensitive bacteria (either true colonization or detected through screening), and the number of hospital-acquired colonizations. The corresponding code, highly specific from our use-case, is not provided here; only the results are displayed.
 
+#### 
 
